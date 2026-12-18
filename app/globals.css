@@ -41,27 +41,71 @@ body {
   background-attachment: fixed, scroll;
 }
 
-/* Custom hand cursor on every element, including links; hotspot sits on the extended fingertip. */
-html,
-html * {
-  cursor: url("/images/hand-cursor.png") 2 32, auto;
-  cursor: image-set(
-        url("/images/hand-cursor.png") 1x,
-        url("/images/hand-cursor@2x.png") 2x
-      )
-      2 32,
-    auto;
+/* Interactive "Thing" cursor. The native cursor is hidden only while the JS cursor is active
+   (fine pointers); text fields remove the class so the native I-beam returns. */
+html.thing-cursor-active,
+html.thing-cursor-active * {
+  cursor: none;
 }
 
-html a,
-html button {
-  cursor: url("/images/hand-cursor.png") 2 32, pointer;
-  cursor: image-set(
-        url("/images/hand-cursor.png") 1x,
-        url("/images/hand-cursor@2x.png") 2x
-      )
-      2 32,
-    pointer;
+.thing-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease;
+  will-change: transform;
+}
+
+.thing-cursor[data-visible="true"] {
+  opacity: 1;
+}
+
+.thing-cursor[data-hidden="true"] {
+  opacity: 0;
+}
+
+.thing-cursor__pose {
+  position: absolute;
+  max-width: none;
+  opacity: 0;
+  transform: scale(0.85) rotate(-6deg);
+  transition:
+    opacity 140ms ease,
+    transform 180ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  filter: drop-shadow(1px 2px 0 rgb(0 0 0 / 0.55));
+  user-select: none;
+}
+
+.thing-cursor[data-pose="default"] [data-pose-img="default"],
+.thing-cursor[data-pose="point"] [data-pose-img="point"],
+.thing-cursor[data-pose="press"] [data-pose-img="press"],
+.thing-cursor[data-pose="grab"] [data-pose-img="grab"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Brief finger-press on click, pivoting on the hotspot. */
+.thing-cursor[data-pressing="true"] [data-pose-img] {
+  transform: scale(0.86) translate(1px, 2px) rotate(4deg);
+  transition-duration: 70ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thing-cursor,
+  .thing-cursor__pose {
+    transition: none;
+  }
+
+  .thing-cursor__pose {
+    transform: none;
+  }
+
+  .thing-cursor[data-pressing="true"] [data-pose-img] {
+    transform: none;
+  }
 }
 
 @utility checker-band {
