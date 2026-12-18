@@ -27,9 +27,26 @@ export default function Home() {
           >
             <ItemList
               items={[
-                { name: "HR Dashboards" },
-                { name: "ATS Standardization Doc" },
-                { name: "Implementation Standardization Doc" },
+                {
+                  name: "HR Dashboards",
+                  status: "Completed",
+                  description:
+                    "A workforce analytics dashboard developed as the capstone project for the HR Manager: Microsoft Data & Technology Certificate through Coursera. Demonstrates the application of data analysis and visualization to HR reporting and workforce insights.",
+                  href: "https://docs.google.com/spreadsheets/d/1xydb9lLC6O47qOW5De18Mi-C3c-yWlS8rjHhfU9FtLQ/edit?gid=0#gid=0",
+                },
+                {
+                  name: "ATS Standardization Doc",
+                  status: "Completed",
+                  description:
+                    "A Standard Operating Procedure (SOP) outlining standardized ATS processes, configuration practices, and workflow consistency for talent acquisition operations.",
+                  href: "https://docs.google.com/document/d/1re7U8DJnUrALLIlVKDwsGrlIlbvzBKPr_jee0HcW8HA/edit?tab=t.0",
+                },
+                {
+                  name: "Implementation Standardization Doc",
+                  status: "Completed",
+                  description:
+                    "A Standard Operating Procedure (SOP) for systems implementation, supported by situational examples illustrating implementation scenarios, operational considerations, and standardized approaches.",
+                },
               ]}
             />
           </CalloutCard>
@@ -43,8 +60,20 @@ export default function Home() {
             <ItemList
               inverted
               items={[
-                { name: "Systems Lab", status: "In Development" },
-                { name: "HRIS Filesystem CLI", status: "In Development" },
+                {
+                  name: "Systems Lab",
+                  status: "In Development",
+                  description:
+                    "A multi-API integration workspace for exploring API architecture, data transformation, database interactions, and systems integration workflows.",
+                  href: "https://lovable.dev/preview/BcT0cK4uziBfwEtBK1ArdTkPfVUbvWVc",
+                },
+                {
+                  name: "HRIS Filesystem CLI",
+                  status: "In Development",
+                  description:
+                    "A simulated HR information system that allows developers to retrieve and navigate synthetic employee datasets (with selectable dataset sizes) using Linux-inspired terminal commands and filesystem paths.",
+                  href: "https://lovable.dev/preview/9q65pzKsQONms56ega04Z9yKZKtkYCbv",
+                },
               ]}
             />
           </CalloutCard>
@@ -65,7 +94,15 @@ export default function Home() {
             </p>
             <ItemList
               inverted
-              items={[{ name: "Cadence", status: "Deployed" }]}
+              items={[
+                {
+                  name: "Cadence",
+                  status: "Deployed",
+                  description:
+                    "A SaaS platform for independent artists to manage music metadata, organize track information, and support collaborative music administration. Founded and architected by me.",
+                  href: "https://www.cadencemetadata.com",
+                },
+              ]}
             />
           </CalloutCard>
 
@@ -75,7 +112,19 @@ export default function Home() {
             headingId="docs-heading"
           >
             <ItemList
-              items={[{ name: "Mind Maps" }, { name: "Notion Documentation" }]}
+              items={[
+                {
+                  name: "Mind Maps",
+                  description:
+                    "Visual documentation of technical concepts, system architecture, data relationships, and integration workflows.",
+                },
+                {
+                  name: "Notion Documentation",
+                  description:
+                    "Supporting technical documentation, project notes, implementation decisions, and research.",
+                  href: "https://same-stamp-82f.notion.site/Documentation-Map-2be390d5ccca80eb9753f47d638f2ff5",
+                },
+              ]}
             />
           </CalloutCard>
         </div>
