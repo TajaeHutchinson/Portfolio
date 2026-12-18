@@ -1,6 +1,7 @@
 import { CalloutCard } from "@/components/callout-card";
 import { Introduction } from "@/components/introduction";
 import { ItemList } from "@/components/item-list";
+import { SocialLinks } from "@/components/social-links";
 
 function Divider() {
   return (
@@ -181,6 +182,7 @@ export default function Home() {
       </div>
 
       <Divider />
+      <SocialLinks />
     </main>
   );
 }
