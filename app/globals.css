@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f4f4f2;
-  --foreground: #0b0b0b;
-  --charcoal: #1f1f1f;
-  --muted: #7a7a7a;
-  --line: #d6d6d4;
+  --background: #eeeeeb;
+  --foreground: #0a0a0a;
+  --charcoal: #151515;
+  --muted: #8a8a88;
+  --line: #d2d2ce;
 }
 
 @theme inline {
@@ -16,64 +16,65 @@
   --color-line: var(--line);
   --font-sans: var(--font-inter);
   --font-display: var(--font-anton);
-  --radius: 1.5rem;
+  --radius: 0.125rem;
 }
 
+/* Fine, low-contrast checker field under a vignette that keeps focus on the content. */
 body {
   color: var(--foreground);
   background-color: var(--foreground);
-  background-image: conic-gradient(
-    var(--foreground) 25%,
-    var(--charcoal) 0 50%,
-    var(--foreground) 0 75%,
-    var(--charcoal) 0
-  );
-  background-size: 12px 12px;
+  background-image:
+    radial-gradient(
+      ellipse 90% 70% at 50% 35%,
+      transparent 0%,
+      color-mix(in srgb, var(--foreground) 85%, transparent) 100%
+    ),
+    conic-gradient(
+      var(--foreground) 25%,
+      var(--charcoal) 0 50%,
+      var(--foreground) 0 75%,
+      var(--charcoal) 0
+    );
+  background-size:
+    100% 100%,
+    8px 8px;
+  background-attachment: fixed, scroll;
 }
 
-@utility checker-sm {
+@utility checker-band {
   background-image: conic-gradient(
-    var(--foreground) 25%,
-    var(--background) 0 50%,
-    var(--foreground) 0 75%,
-    var(--background) 0
+    var(--background) 25%,
+    transparent 0 50%,
+    var(--background) 0 75%,
+    transparent 0
   );
-  background-size: 10px 10px;
+  background-size: 6px 6px;
 }
 
 @utility halftone {
-  background-image: radial-gradient(currentColor 1.1px, transparent 1.4px);
-  background-size: 7px 7px;
+  background-image: radial-gradient(currentColor 0.9px, transparent 1.2px);
+  background-size: 5px 5px;
 }
 
-@utility stipple {
-  background-image: radial-gradient(currentColor 0.7px, transparent 0.9px);
-  background-size: 4px 4px;
+@utility halftone-corner {
+  mask-image: radial-gradient(circle at 100% 0%, black 0%, transparent 65%);
 }
 
-@utility halftone-fade {
-  mask-image: linear-gradient(135deg, black 0%, transparent 70%);
+/* Die-cut silhouette: rectangle with one chamfered corner, sized by --cut. */
+@utility die-cut {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut, 16px)) 0,
+    100% var(--cut, 16px),
+    100% 100%,
+    0 100%
+  );
 }
 
-@utility halftone-fade-up {
-  mask-image: linear-gradient(to top, black 0%, transparent 85%);
+@utility print-shadow {
+  filter: drop-shadow(6px 6px 0 var(--foreground));
 }
 
-/* Die-cut sticker: paper margin, ink cut line, hard offset print shadow. */
-@utility sticker {
-  box-shadow:
-    0 0 0 3px var(--background),
-    0 0 0 5px var(--foreground),
-    6px 6px 0 5px var(--foreground);
-}
-
-@utility sticker-lg {
-  box-shadow:
-    0 0 0 6px var(--background),
-    0 0 0 9px var(--foreground),
-    12px 12px 0 9px var(--foreground);
-}
-
-@utility shadow-pop-sm {
-  box-shadow: 3px 3px 0 0 var(--foreground);
+@utility print-shadow-lg {
+  filter: drop-shadow(12px 12px 0 var(--foreground));
 }

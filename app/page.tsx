@@ -3,12 +3,17 @@ import { Introduction } from "@/components/introduction";
 import { ItemList } from "@/components/item-list";
 
 function Divider() {
-  return <hr className="h-2 border-0 checker-sm opacity-40 sm:h-3" />;
+  return (
+    <div role="separator" className="flex items-center gap-3 opacity-60">
+      <span aria-hidden="true" className="checker-band h-1.5 w-12 sm:w-20" />
+      <span aria-hidden="true" className="h-px flex-1 bg-background/25" />
+    </div>
+  );
 }
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-8 sm:gap-14 sm:px-8 sm:py-16">
+    <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-8 sm:gap-16 sm:px-8 sm:py-20">
       <Introduction />
 
       <Divider />
@@ -19,7 +24,6 @@ export default function Home() {
             kicker="Portfolio"
             title="HR Portfolio / Projects"
             headingId="hr-portfolio-heading"
-            shape="a"
           >
             <ItemList
               items={[
@@ -34,7 +38,6 @@ export default function Home() {
             kicker="Builds"
             title="Deployed Builds & In Development"
             headingId="builds-heading"
-            shape="b"
             inverted
           >
             <ItemList
@@ -52,12 +55,11 @@ export default function Home() {
             kicker="SaaS Platform"
             title="Cadence Metadata Hub"
             headingId="cadence-heading"
-            shape="c"
             inverted
           >
             <p
               aria-hidden="true"
-              className="font-display text-4xl uppercase leading-[0.85] tracking-tight sm:text-8xl"
+              className="font-display text-4xl uppercase leading-[0.82] tracking-[-0.01em] sm:text-9xl"
             >
               Cadence
             </p>
@@ -71,7 +73,6 @@ export default function Home() {
             kicker="Documentation"
             title="Technical Docs / Documentation Links"
             headingId="docs-heading"
-            shape="d"
           >
             <ItemList
               items={[{ name: "Mind Maps" }, { name: "Notion Documentation" }]}

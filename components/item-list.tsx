@@ -17,25 +17,23 @@ function StatusLabel({
     ? "bg-background text-foreground border-background"
     : "bg-foreground text-background border-foreground";
   const outlined = inverted
-    ? "border-dashed border-background text-background"
-    : "border-dashed border-foreground text-foreground";
+    ? "border-background text-background"
+    : "border-foreground text-foreground";
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border-2 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider sm:text-xs ${
+      className={`inline-flex shrink-0 items-center gap-1.5 border px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.18em] sm:px-2 sm:text-[11px] ${
         deployed ? filled : outlined
       }`}
     >
       <span
         aria-hidden="true"
-        className={`size-1.5 rounded-full ${
+        className={`size-1.5 ${
           deployed
             ? inverted
               ? "bg-foreground"
               : "bg-background"
-            : inverted
-              ? "bg-background"
-              : "bg-foreground"
+            : `border ${inverted ? "border-background" : "border-foreground"}`
         }`}
       />
       {status}
@@ -52,18 +50,18 @@ export function ItemList({
 }) {
   return (
     <ul
-      className={`flex flex-col border-t-2 ${
+      className={`flex flex-col border-t-[3px] ${
         inverted ? "border-background" : "border-foreground"
       }`}
     >
       {items.map((item) => (
         <li
           key={item.name}
-          className={`flex flex-col items-start gap-1.5 border-b py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:py-3.5 ${
-            inverted ? "border-charcoal" : "border-line"
+          className={`flex flex-col items-start gap-1.5 border-b py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:py-4 ${
+            inverted ? "border-background/15" : "border-foreground/15"
           }`}
         >
-          <span className="text-sm font-semibold leading-snug sm:text-lg">
+          <span className="text-sm font-medium leading-snug tracking-tight sm:text-lg">
             {item.name}
           </span>
           {item.status ? (
