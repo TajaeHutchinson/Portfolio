@@ -1,3 +1,5 @@
+import { DieCutFrame } from "@/components/die-cut-frame";
+
 const profiles = [
   {
     name: "LinkedIn",
@@ -13,29 +15,38 @@ const profiles = [
 
 export function SocialLinks() {
   return (
-    <footer aria-label="Social media profiles" className="flex justify-center pb-2">
-      <ul className="flex items-center gap-5 sm:gap-7">
-        {profiles.map(({ name, href, path }) => (
-          <li key={name}>
-            <a
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${name} profile (opens in a new tab)`}
-              className="group inline-flex size-11 items-center justify-center text-background/70 transition-all duration-200 hover:-translate-y-1 hover:text-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-background motion-reduce:transition-none"
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                className="size-6 transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none"
+    <DieCutFrame className="w-full sm:mx-auto sm:max-w-sm">
+      <footer
+        aria-label="Social media profiles"
+        className="flex flex-col gap-3 px-4 pb-3 pt-3 sm:gap-4 sm:px-6 sm:pb-4 sm:pt-4"
+      >
+        <h2 className="flex items-center gap-3 text-[9px] font-semibold uppercase tracking-[0.28em] sm:text-[11px]">
+          <span>Links</span>
+          <span aria-hidden="true" className="h-px flex-1 bg-foreground/25" />
+        </h2>
+        <ul className="flex items-center justify-center gap-7 sm:gap-9">
+          {profiles.map(({ name, href, path }) => (
+            <li key={name}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${name} profile (opens in a new tab)`}
+                className="group inline-flex size-12 items-center justify-center text-foreground/70 transition-all duration-200 hover:-translate-y-1 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground motion-reduce:transition-none"
               >
-                <path d={path} />
-              </svg>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </footer>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="size-7 transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none"
+                >
+                  <path d={path} />
+                </svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </footer>
+    </DieCutFrame>
   );
 }
