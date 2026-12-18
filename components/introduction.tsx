@@ -1,21 +1,18 @@
+import Image from "next/image";
 import { DieCutFrame } from "@/components/die-cut-frame";
 
 function PortraitSticker() {
   return (
-    <figure className="w-full max-w-60 justify-self-center">
-      <DieCutFrame inverted innerClassName="bg-charcoal">
-        <div
-          role="img"
-          aria-label="Portrait placeholder"
-          className="relative flex aspect-[4/5] w-full items-end justify-center"
-        >
-          <div aria-hidden="true" className="halftone absolute inset-0 text-muted opacity-30" />
-          <div aria-hidden="true" className="relative flex w-3/5 flex-col items-center">
-            <div className="aspect-square w-3/5 rounded-full bg-line" />
-            <div className="-mt-1 aspect-[2/1] w-full rounded-t-full bg-line" />
-          </div>
-        </div>
-      </DieCutFrame>
+    <figure className="w-full max-w-64 justify-self-center">
+      <Image
+        src="/images/portrait-sticker.png"
+        alt="Black-and-white portrait, smiling, printed on a round peeling sticker"
+        width={524}
+        height={537}
+        priority
+        sizes="(min-width: 1024px) 256px, 40vw"
+        className="h-auto w-full -rotate-3 drop-shadow-[6px_8px_0_rgba(0,0,0,0.65)]"
+      />
     </figure>
   );
 }

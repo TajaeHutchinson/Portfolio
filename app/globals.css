@@ -41,6 +41,29 @@ body {
   background-attachment: fixed, scroll;
 }
 
+/* Custom hand cursor on every element, including links; hotspot sits on the extended fingertip. */
+html,
+html * {
+  cursor: url("/images/hand-cursor.png") 2 32, auto;
+  cursor: image-set(
+        url("/images/hand-cursor.png") 1x,
+        url("/images/hand-cursor@2x.png") 2x
+      )
+      2 32,
+    auto;
+}
+
+html a,
+html button {
+  cursor: url("/images/hand-cursor.png") 2 32, pointer;
+  cursor: image-set(
+        url("/images/hand-cursor.png") 1x,
+        url("/images/hand-cursor@2x.png") 2x
+      )
+      2 32,
+    pointer;
+}
+
 @utility checker-band {
   background-image: conic-gradient(
     var(--background) 25%,
