@@ -1,16 +1,14 @@
+import { cutShapes } from "@/components/callout-card";
+
 function PortraitSticker() {
   return (
-    <figure className="flex justify-center pt-2">
+    <figure className="flex justify-center pt-2 sm:pt-4">
       <div className="relative w-full max-w-60 -rotate-3">
-        <div
-          aria-hidden="true"
-          className="halftone absolute inset-0 translate-x-2 translate-y-2 rounded-[2rem] text-foreground"
-        />
-        <div className="relative rounded-[2rem] border-2 border-foreground bg-background p-1.5 sm:p-2.5">
+        <div className="relative rounded-[1.25rem_2rem_1.5rem_2.25rem] border-2 border-foreground bg-background p-1.5 sticker sm:rounded-[2rem_2.75rem_2.25rem_3rem] sm:p-2.5 sm:sticker-lg">
           <div
             role="img"
             aria-label="Portrait placeholder"
-            className="relative flex aspect-[5/6] w-full items-end justify-center overflow-hidden rounded-[1.5rem] bg-charcoal"
+            className="relative flex aspect-[5/6] w-full items-end justify-center overflow-hidden rounded-[0.9rem_1.5rem_1.1rem_1.75rem] border-2 border-foreground bg-charcoal sm:rounded-[1.5rem_2.1rem_1.75rem_2.4rem]"
           >
             <div aria-hidden="true" className="halftone absolute inset-0 text-muted opacity-60" />
             <div aria-hidden="true" className="relative flex w-3/5 flex-col items-center">
@@ -28,11 +26,15 @@ function AboutCallout() {
   return (
     <section
       aria-labelledby="about-heading"
-      className="relative isolate flex flex-col gap-3 overflow-hidden rounded-2xl border-2 border-foreground bg-background p-3 shadow-pop-sm sm:gap-5 sm:rounded-3xl sm:p-8 sm:shadow-pop"
+      className={`relative isolate flex flex-col gap-3 overflow-hidden border-2 border-foreground bg-background p-3 sticker sm:gap-5 sm:p-8 sm:sticker-lg ${cutShapes.e}`}
     >
       <div
         aria-hidden="true"
         className="halftone halftone-fade pointer-events-none absolute inset-y-0 right-0 -z-10 w-1/2 text-line"
+      />
+      <div
+        aria-hidden="true"
+        className="stipple halftone-fade-up pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-1/3 text-line"
       />
       <h2
         id="about-heading"
@@ -56,7 +58,7 @@ function AboutCallout() {
 
 export function Introduction() {
   return (
-    <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,5fr)] items-start gap-3 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
+    <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,5fr)] items-start gap-4 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
       <PortraitSticker />
       <AboutCallout />
     </div>
