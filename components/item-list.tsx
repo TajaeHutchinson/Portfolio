@@ -4,8 +4,23 @@ export type ListItem = {
   name: string;
   description: string;
   status?: ItemStatus;
+  price?: string;
   href?: string;
+  linkLabel?: string;
 };
+
+function PriceLabel({ price, inverted }: { price: string; inverted: boolean }) {
+  return (
+    <span
+      className={`inline-flex shrink-0 items-baseline border-2 px-1.5 py-0.5 font-display text-sm uppercase leading-none tracking-wide sm:px-2 sm:text-lg ${
+        inverted ? "border-background text-background" : "border-foreground text-foreground"
+      }`}
+    >
+      <span className="sr-only">Price: </span>
+      {price}
+    </span>
+  );
+}
 
 function StatusLabel({
   status,
@@ -81,6 +96,7 @@ function ItemBody({
         {item.status ? (
           <StatusLabel status={item.status} inverted={inverted} />
         ) : null}
+        {item.price ? <PriceLabel price={item.price} inverted={inverted} /> : null}
       </span>
       <span
         className={`text-xs leading-relaxed text-pretty sm:text-sm ${
@@ -91,7 +107,7 @@ function ItemBody({
       </span>
       {item.href ? (
         <span className="inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.22em] sm:text-[11px]">
-          Open
+          {item.linkLabel ?? "Open"}
           <ArrowUpRight />
         </span>
       ) : (

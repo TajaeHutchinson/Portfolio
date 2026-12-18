@@ -127,6 +127,56 @@ export default function Home() {
               ]}
             />
           </CalloutCard>
+
+          <CalloutCard
+            kicker="Digital Products"
+            title="Downloadable Templates & Workflow Tools"
+            headingId="templates-heading"
+            inverted
+          >
+            <p className="text-xs leading-relaxed text-pretty text-background/70 sm:text-sm">
+              Independently created digital products designed to help users
+              organize projects, improve workflows, manage information, and
+              coordinate operational activities.
+            </p>
+            <ItemList
+              inverted
+              items={[
+                {
+                  name: "AI DevOps Tracker: Lite (v2.1)",
+                  price: "Free",
+                  description:
+                    "A downloadable project management template for organizing AI-assisted development, tracking tasks, and coordinating technical work.",
+                  href: "https://www.notion.com/templates/ai-dev-ops-tracker-lite",
+                  linkLabel: "View Listing",
+                },
+                {
+                  name: "Creative Digital Release Tracker",
+                  price: "Free",
+                  description:
+                    "A downloadable planning tool for organizing creative projects, coordinating release activities, and tracking deliverables.",
+                  href: "https://www.notion.com/templates/creative-digital-release-tracker",
+                  linkLabel: "View Listing",
+                },
+                {
+                  name: "AI Archetype DevOps System: PRO (v3.0)",
+                  price: "$25",
+                  description:
+                    "An advanced workflow management template for structuring AI-assisted development operations, project execution, and technical processes.",
+                  href: "https://www.notion.com/templates/ai-archetype-devops-system-pro",
+                  linkLabel: "View Listing",
+                },
+                {
+                  name: "Music Production Release/Metadata Tracker",
+                  price: "Free",
+                  description:
+                    "A downloadable tracking tool for organizing music production details, managing release information, and maintaining structured metadata.",
+                  href: "https://www.notion.com/templates/music-production-release-metadata-tracker",
+                  linkLabel: "View Listing",
+                },
+              ]}
+            />
+          </CalloutCard>
         </div>
       </div>
 
