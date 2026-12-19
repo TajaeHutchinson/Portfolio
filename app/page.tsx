@@ -1,6 +1,7 @@
 import { CalloutCard } from "@/components/callout-card";
 import { Introduction } from "@/components/introduction";
 import { ItemList } from "@/components/item-list";
+import { SiteHeader } from "@/components/site-header";
 import { SocialLinks } from "@/components/social-links";
 
 function Divider() {
@@ -15,6 +16,7 @@ function Divider() {
 export default function Home() {
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-8 sm:gap-16 sm:px-8 sm:py-20">
+      <SiteHeader />
       <Introduction />
 
       <Divider />
