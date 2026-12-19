@@ -1,6 +1,6 @@
 import { DieCutFrame } from "@/components/die-cut-frame";
 
-const profiles = [
+export const socialProfiles = [
   {
     name: "LinkedIn",
     href: "https://linkedin.com/in/tajae-hutchinson",
@@ -25,7 +25,7 @@ export function SocialLinks() {
           <span aria-hidden="true" className="h-px flex-1 bg-foreground/25" />
         </h2>
         <ul className="flex items-center justify-center gap-7 sm:gap-9">
-          {profiles.map(({ name, href, path }) => (
+          {socialProfiles.map(({ name, href, path }) => (
             <li key={name}>
               <a
                 href={href}
