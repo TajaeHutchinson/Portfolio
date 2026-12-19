@@ -1,3 +1,4 @@
+import { CadenceCard } from "@/components/cadence-card";
 import { CalloutCard } from "@/components/callout-card";
 import { Introduction } from "@/components/introduction";
 import { ItemList } from "@/components/item-list";
@@ -83,31 +84,7 @@ export default function Home() {
         </div>
 
         <div className="flex flex-col gap-5 sm:gap-10">
-          <CalloutCard
-            kicker="SaaS Platform"
-            title="Cadence Metadata Hub"
-            headingId="cadence-heading"
-            inverted
-          >
-            <p
-              aria-hidden="true"
-              className="font-display text-4xl uppercase leading-[0.82] tracking-[-0.01em] sm:text-9xl"
-            >
-              Cadence
-            </p>
-            <ItemList
-              inverted
-              items={[
-                {
-                  name: "Cadence",
-                  status: "Deployed",
-                  description:
-                    "A SaaS platform for independent artists to manage music metadata, organize track information, and support collaborative music administration. Founded and architected by me.",
-                  href: "https://www.cadencemetadata.com",
-                },
-              ]}
-            />
-          </CalloutCard>
+          <CadenceCard />
 
           <CalloutCard
             kicker="Documentation"
