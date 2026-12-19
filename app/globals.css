@@ -1,26 +1,147 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #eeeeeb;
+  --foreground: #0a0a0a;
+  --charcoal: #151515;
+  --muted: #8a8a88;
+  --line: #d2d2ce;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-charcoal: var(--charcoal);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-anton);
+  --radius: 0.125rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Fine, low-contrast checker field under a vignette that keeps focus on the content. */
+body {
+  color: var(--foreground);
+  background-color: var(--foreground);
+  background-image:
+    radial-gradient(
+      ellipse 90% 70% at 50% 35%,
+      transparent 0%,
+      color-mix(in srgb, var(--foreground) 85%, transparent) 100%
+    ),
+    conic-gradient(
+      var(--foreground) 25%,
+      var(--charcoal) 0 50%,
+      var(--foreground) 0 75%,
+      var(--charcoal) 0
+    );
+  background-size:
+    100% 100%,
+    8px 8px;
+  background-attachment: fixed, scroll;
+}
+
+/* Interactive "Thing" cursor. The native cursor is hidden only while the JS cursor is active
+   (fine pointers); text fields remove the class so the native I-beam returns. */
+html.thing-cursor-active,
+html.thing-cursor-active * {
+  cursor: none;
+}
+
+.thing-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease;
+  will-change: transform;
+}
+
+.thing-cursor[data-visible="true"] {
+  opacity: 1;
+}
+
+.thing-cursor[data-hidden="true"] {
+  opacity: 0;
+}
+
+.thing-cursor__pose {
+  position: absolute;
+  max-width: none;
+  opacity: 0;
+  transform: scale(0.85) rotate(-6deg);
+  transition:
+    opacity 140ms ease,
+    transform 180ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  filter: drop-shadow(1px 2px 0 rgb(0 0 0 / 0.55));
+  user-select: none;
+}
+
+.thing-cursor[data-pose="default"] [data-pose-img="default"],
+.thing-cursor[data-pose="point"] [data-pose-img="point"],
+.thing-cursor[data-pose="press"] [data-pose-img="press"],
+.thing-cursor[data-pose="grab"] [data-pose-img="grab"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Brief finger-press on click, pivoting on the hotspot. */
+.thing-cursor[data-pressing="true"] [data-pose-img] {
+  transform: scale(0.86) translate(1px, 2px) rotate(4deg);
+  transition-duration: 70ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thing-cursor,
+  .thing-cursor__pose {
+    transition: none;
+  }
+
+  .thing-cursor__pose {
+    transform: none;
+  }
+
+  .thing-cursor[data-pressing="true"] [data-pose-img] {
+    transform: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility checker-band {
+  background-image: conic-gradient(
+    var(--background) 25%,
+    transparent 0 50%,
+    var(--background) 0 75%,
+    transparent 0
+  );
+  background-size: 6px 6px;
+}
+
+@utility halftone {
+  background-image: radial-gradient(currentColor 0.9px, transparent 1.2px);
+  background-size: 5px 5px;
+}
+
+@utility halftone-corner {
+  mask-image: radial-gradient(circle at 100% 0%, black 0%, transparent 65%);
+}
+
+/* Die-cut silhouette: rectangle with one chamfered corner, sized by --cut. */
+@utility die-cut {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut, 16px)) 0,
+    100% var(--cut, 16px),
+    100% 100%,
+    0 100%
+  );
+}
+
+@utility print-shadow {
+  filter: drop-shadow(6px 6px 0 var(--foreground));
+}
+
+@utility print-shadow-lg {
+  filter: drop-shadow(12px 12px 0 var(--foreground));
 }
