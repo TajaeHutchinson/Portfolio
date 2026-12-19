@@ -35,14 +35,19 @@ function AboutCallout() {
           About Me
         </h2>
         <p className="text-sm leading-relaxed text-charcoal text-pretty sm:text-lg sm:leading-relaxed">
-          6+ years of experience supporting employee lifecycle operations,
-          optimizing HR operations and talent systems across tech, nonprofit,
-          entertainment, and marketing sectors. Deep focus in ATS/HRIS
-          implementation/troubleshooting, workflow optimization, data governance,
-          API integrations, and building scalable automation solutions. Founder
-          and architect of Cadence Metadata Hub, a SaaS platform for music
-          metadata management, applying database modeling and normalization
-          principles for practice.
+          Hi, I'm Tajae.
+
+          **Areas of Experience**
+
+          1. **People & Business Operations** — Talent coordination, recruitment operations, employee lifecycle processes, and People Ops.
+          2. **Systems & Process Improvement** — ATS configuration, workflow design, process standardization, user experience, and troubleshooting.
+          3. **Technical Projects & Development** — API integrations, database modeling, SaaS development, and application architecture.
+
+          **Highlighted Projects**
+          
+          - **Cadence:** SaaS development, music metadata management, and database architecture.
+          - **HR Portfolio:** HR systems implementation, process standardization, and workforce analytics.
+          - **Music Production Release/Metadata Tracker:** A music workflow and metadata management project management database.
         </p>
       </section>
     </DieCutFrame>
