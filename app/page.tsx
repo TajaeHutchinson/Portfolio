@@ -1,5 +1,6 @@
 import { CadenceCard } from "@/components/cadence-card";
 import { CalloutCard } from "@/components/callout-card";
+import { InDevelopmentBuilds } from "@/components/in-development-builds";
 import { Introduction } from "@/components/introduction";
 import { ItemList } from "@/components/item-list";
 import { SiteHeader } from "@/components/site-header";
@@ -61,25 +62,7 @@ export default function Home() {
             headingId="builds-heading"
             inverted
           >
-            <ItemList
-              inverted
-              items={[
-                {
-                  name: "Systems Lab",
-                  status: "In Development",
-                  description:
-                    "A multi-API integration workspace for exploring API architecture, data transformation, database interactions, and systems integration workflows.",
-                  href: "https://lovable.dev/preview/BcT0cK4uziBfwEtBK1ArdTkPfVUbvWVc",
-                },
-                {
-                  name: "HRIS Filesystem CLI",
-                  status: "In Development",
-                  description:
-                    "A simulated HR information system that allows developers to retrieve and navigate synthetic employee datasets (with selectable dataset sizes) using Linux-inspired terminal commands and filesystem paths.",
-                  href: "https://lovable.dev/preview/9q65pzKsQONms56ega04Z9yKZKtkYCbv",
-                },
-              ]}
-            />
+            <InDevelopmentBuilds />
           </CalloutCard>
         </div>
 
