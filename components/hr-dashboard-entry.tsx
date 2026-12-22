@@ -124,9 +124,9 @@ export function HrDashboardEntry({ item }: { item: ListItem }) {
       href={item.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex flex-col items-start py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground sm:py-4"
+      className="group block py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground sm:py-4"
     >
-      <span className="relative block w-full overflow-hidden rounded-[10px] border-2 border-foreground bg-white text-[#202124] shadow-[3px_3px_0_0_var(--foreground)] transition-[transform,box-shadow] duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[4px_4px_0_0_var(--foreground)]">
+      <span className="relative block overflow-hidden rounded-[10px] border-2 border-foreground bg-white text-[#202124] shadow-[3px_3px_0_0_var(--foreground)] transition-[transform,box-shadow] duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[4px_4px_0_0_var(--foreground)]">
         <span className="flex items-center gap-2 border-b border-[#e0e3e7] bg-white px-2 py-1.5 sm:px-3 sm:py-2">
           <SheetsIcon className="size-4 shrink-0 sm:size-5" />
           <span className="hidden items-center rounded-full bg-[#e8f0fe] px-1.5 py-0.5 text-[8px] font-medium leading-none text-[#1967d2] sm:inline-flex sm:text-[9px]">
@@ -173,20 +173,26 @@ export function HrDashboardEntry({ item }: { item: ListItem }) {
           </span>
         </span>
 
-        <span
-          aria-hidden="true"
-          className="flex items-center gap-2.5 border-t border-[#dadce0] bg-[#f8fafd] px-2 sm:gap-3 sm:px-3"
-        >
-          <span className="hidden py-1.5 text-[9px] leading-none text-[#5f6368] sm:inline-flex">
-            Workforce Dataset
-          </span>
-          <span className="relative inline-flex items-center py-1.5 text-[8px] font-semibold leading-none text-[#1a73e8] sm:text-[9.5px]">
-            KPI Metrics
-            <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#1a73e8]" />
+        <span className="flex items-stretch gap-1.5 border-t border-[#dadce0] bg-[#f8fafd] px-1.5 sm:gap-3 sm:px-3">
+          <EntryOpenLink
+            label={item.linkLabel ?? "Open"}
+            className="py-1.5 sm:py-2"
+          />
+          <span aria-hidden="true" className="my-1.5 w-px bg-[#dadce0]" />
+          <span
+            aria-hidden="true"
+            className="flex items-stretch gap-2 sm:gap-3"
+          >
+            <span className="hidden items-center py-1.5 text-[9px] leading-none text-[#5f6368] sm:inline-flex">
+              Workforce Dataset
+            </span>
+            <span className="relative flex items-center py-1.5 text-[8px] font-semibold leading-none text-[#1a73e8] sm:text-[9.5px]">
+              KPI Metrics
+              <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[#1a73e8]" />
+            </span>
           </span>
         </span>
       </span>
-      <EntryOpenLink label={item.linkLabel ?? "Open"} />
       <span className="sr-only">(opens in a new tab)</span>
     </a>
   );

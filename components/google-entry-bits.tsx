@@ -81,9 +81,17 @@ export function ArrowUpRight() {
   );
 }
 
-export function EntryOpenLink({ label = "Open" }: { label?: string }) {
+export function EntryOpenLink({
+  label = "Open",
+  className = "",
+}: {
+  label?: string;
+  className?: string;
+}) {
   return (
-    <span className="mt-2 inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.22em] text-foreground sm:mt-2.5 sm:text-[11px]">
+    <span
+      className={`inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.22em] text-foreground sm:text-[11px] ${className}`}
+    >
       {label}
       <ArrowUpRight />
     </span>
