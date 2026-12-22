@@ -31,8 +31,9 @@ const templates: TemplateItem[] = [
     linkLabel: "View Listing",
     cover: "/images/templates/ai-dev-ops-lite.webp",
     tags: [
-      { label: "Build (Master)", tone: "blue" },
-      { label: "Prompts", tone: "purple" },
+      { label: "Product Roadmap", tone: "blue" },
+      { label: "Project Management", tone: "purple" },
+      { label: "Product Launch Plan", tone: "green" },
     ],
   },
   {
@@ -44,8 +45,9 @@ const templates: TemplateItem[] = [
     linkLabel: "View Listing",
     cover: "/images/templates/creative-release-tracker.webp",
     tags: [
-      { label: "Status Board", tone: "purple" },
-      { label: "Campaign Timeline", tone: "blue" },
+      { label: "Social Media Planner", tone: "purple" },
+      { label: "Project Schedule", tone: "blue" },
+      { label: "Marketing", tone: "orange" },
     ],
   },
   {
@@ -58,8 +60,9 @@ const templates: TemplateItem[] = [
     linkLabel: "View Listing",
     cover: "/images/templates/ai-archetype-pro.webp",
     tags: [
-      { label: "Archetypes", tone: "purple" },
-      { label: "Prompt Health", tone: "orange" },
+      { label: "AI Model & Prompt Tracker", tone: "purple" },
+      { label: "Intergration & UI Path Workflow", tone: "orange" },
+      { label: "Project Management", tone: "blue" },
     ],
   },
   {
@@ -71,8 +74,9 @@ const templates: TemplateItem[] = [
     linkLabel: "View Listing",
     cover: "/images/templates/music-metadata-tracker.webp",
     tags: [
-      { label: "Song Log", tone: "blue" },
-      { label: "Release Calendar", tone: "green" },
+      { label: "Music", tone: "purple" },
+      { label: "Operations", tone: "blue" },
+      { label: "Project Management", tone: "green" },
     ],
   },
 ];
@@ -187,7 +191,7 @@ function TemplateRow({ template }: { template: TemplateItem }) {
                 </span>
               ))}
             </span>
-            <span className="inline-flex w-fit items-center gap-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#235f94] sm:text-[10px]">
+            <span className="inline-flex w-fit shrink-0 items-center gap-1 whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.2em] text-[#235f94] sm:text-[10px]">
               {template.linkLabel}
               <ArrowUpRight />
             </span>
