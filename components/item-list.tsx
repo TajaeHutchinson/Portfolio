@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export type ItemStatus = "Deployed" | "In Development" | "Completed";
 
 export type ListItem = {
@@ -7,6 +9,7 @@ export type ListItem = {
   price?: string;
   href?: string;
   linkLabel?: string;
+  render?: (item: ListItem) => ReactNode;
 };
 
 function PriceLabel({ price, inverted }: { price: string; inverted: boolean }) {
@@ -146,7 +149,9 @@ export function ItemList({
           key={item.name}
           className={`border-b ${inverted ? "border-background/15" : "border-foreground/15"}`}
         >
-          {item.href ? (
+          {item.render ? (
+            item.render(item)
+          ) : item.href ? (
             <a
               href={item.href}
               target="_blank"

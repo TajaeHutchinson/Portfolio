@@ -3,6 +3,7 @@ import { CalloutCard } from "@/components/callout-card";
 import { InDevelopmentBuilds } from "@/components/in-development-builds";
 import { Introduction } from "@/components/introduction";
 import { ItemList } from "@/components/item-list";
+import { NotionDocEntry } from "@/components/notion-doc-entry";
 import { SiteHeader } from "@/components/site-header";
 import { SocialLinks } from "@/components/social-links";
 import { TemplatesCard } from "@/components/templates-card";
@@ -87,6 +88,7 @@ export default function Home() {
                   description:
                     "Supporting technical documentation, project notes, implementation decisions, and research.",
                   href: "https://same-stamp-82f.notion.site/Documentation-Map-2be390d5ccca80eb9753f47d638f2ff5",
+                  render: (item) => <NotionDocEntry item={item} />,
                 },
               ]}
             />
