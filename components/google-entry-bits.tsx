@@ -74,16 +74,16 @@ export function ArrowUpRight() {
       stroke="currentColor"
       strokeWidth="2"
       strokeLinecap="square"
-      className="size-2.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:size-3"
+      className="size-3 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:size-3.5"
     >
       <path d="M5 11 11 5M6 5h5v5" />
     </svg>
   );
 }
 
-export function GoogleOpenButton({ label = "Open" }: { label?: string }) {
+export function EntryOpenLink({ label = "Open" }: { label?: string }) {
   return (
-    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#1a73e8] px-1.5 py-1 text-[8px] font-semibold uppercase tracking-[0.16em] text-white shadow-[0_1px_2px_rgba(26,115,232,0.4)] transition-colors duration-200 group-hover:bg-[#1765cc] sm:gap-1.5 sm:px-2.5 sm:py-1.5 sm:text-[10px]">
+    <span className="mt-2 inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.22em] text-foreground sm:mt-2.5 sm:text-[11px]">
       {label}
       <ArrowUpRight />
     </span>

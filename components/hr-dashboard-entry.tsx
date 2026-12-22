@@ -1,8 +1,8 @@
 import type { ListItem } from "@/components/item-list";
 import {
   CompletedBadge,
+  EntryOpenLink,
   EntryTitle,
-  GoogleOpenButton,
   SheetsIcon,
 } from "@/components/google-entry-bits";
 
@@ -124,21 +124,18 @@ export function HrDashboardEntry({ item }: { item: ListItem }) {
       href={item.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group block py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground sm:py-4"
+      className="group flex flex-col items-start py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground sm:py-4"
     >
-      <span className="relative block overflow-hidden rounded-[10px] border-2 border-foreground bg-white text-[#202124] shadow-[3px_3px_0_0_var(--foreground)] transition-[transform,box-shadow] duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[4px_4px_0_0_var(--foreground)]">
+      <span className="relative block w-full overflow-hidden rounded-[10px] border-2 border-foreground bg-white text-[#202124] shadow-[3px_3px_0_0_var(--foreground)] transition-[transform,box-shadow] duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[4px_4px_0_0_var(--foreground)]">
         <span className="flex items-center gap-2 border-b border-[#e0e3e7] bg-white px-2 py-1.5 sm:px-3 sm:py-2">
           <SheetsIcon className="size-4 shrink-0 sm:size-5" />
           <span className="hidden items-center rounded-full bg-[#e8f0fe] px-1.5 py-0.5 text-[8px] font-medium leading-none text-[#1967d2] sm:inline-flex sm:text-[9px]">
             View only
           </span>
-          <span className="ml-auto">
-            <GoogleOpenButton label={item.linkLabel ?? "Open"} />
-          </span>
         </span>
 
         <span className="block px-2 pb-2.5 pt-2 sm:px-3.5 sm:pb-3.5 sm:pt-3">
-          <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <span className="flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
             <EntryTitle className="text-[#202124] decoration-[#202124]/35 group-hover:decoration-[#202124]">
               {item.name}
             </EntryTitle>
@@ -189,6 +186,7 @@ export function HrDashboardEntry({ item }: { item: ListItem }) {
           </span>
         </span>
       </span>
+      <EntryOpenLink label={item.linkLabel ?? "Open"} />
       <span className="sr-only">(opens in a new tab)</span>
     </a>
   );
