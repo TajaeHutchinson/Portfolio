@@ -111,53 +111,9 @@ function TableViewIcon({ className }: { className?: string }) {
   );
 }
 
-function CoverBand() {
-  return (
-    <div
-      aria-hidden="true"
-      className="grid h-9 grid-cols-4 gap-px overflow-hidden bg-[#d9d0bc] sm:h-14"
-    >
-      {templates.map((template) => (
-        <div key={template.cover} className="relative bg-[#e8e1d1]">
-          <Image
-            src={template.cover}
-            alt=""
-            fill
-            sizes="(min-width: 640px) 120px, 34px"
-            className="object-cover"
-          />
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function CreatorBar() {
-  return (
-    <div className="relative flex items-end gap-2 px-2.5 pb-2.5 sm:gap-2.5 sm:px-3.5 sm:pb-3">
-      <Image
-        src="/images/templates/creator-avatar.webp"
-        alt=""
-        width={96}
-        height={96}
-        className="-mt-3 size-7 shrink-0 rounded-full border-2 border-[#f4efe2] object-cover shadow-[0_2px_5px_rgba(0,0,0,0.18)] sm:-mt-5 sm:size-10"
-      />
-      <div className="min-w-0 flex-1 pb-0.5">
-        <p className="text-[11px] font-semibold leading-[1.15] tracking-[-0.01em] text-[#2e2a23] sm:truncate sm:text-[13px] sm:leading-tight">
-          Tajae Y. Hutchinson
-        </p>
-        <p className="text-[9px] leading-[1.2] text-[#635d51] sm:truncate sm:text-[10px]">
-          Notion Marketplace
-          <span className="hidden sm:inline"> · {templates.length} templates</span>
-        </p>
-      </div>
-    </div>
-  );
-}
-
 function ViewBar() {
   return (
-    <div className="flex items-center border-y border-[#e2dac7] bg-[#ede6d6] px-1.5 sm:px-2.5">
+    <div className="flex items-center border-b border-[#e2dac7] bg-[#ede6d6] px-1.5 sm:px-2.5">
       <span className="flex items-center gap-1.5 border-b-2 border-[#2e2a23] px-1.5 py-1.5 text-[9px] font-semibold leading-none text-[#2e2a23] sm:gap-2 sm:px-2 sm:py-2 sm:text-[11px]">
         <TableViewIcon className="size-3 sm:size-3.5" />
         All Templates
@@ -259,8 +215,6 @@ export function TemplatesCard() {
       </p>
 
       <div className="overflow-hidden rounded-[8px] border border-[#d8cfba] bg-[#f4efe2] text-[#2e2a23] shadow-[0_12px_28px_-20px_rgba(0,0,0,0.95)]">
-        <CoverBand />
-        <CreatorBar />
         <ViewBar />
         <ul className="divide-y divide-[#e4ddcc]">
           {templates.map((template) => (
