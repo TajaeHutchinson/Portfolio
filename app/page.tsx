@@ -1,5 +1,7 @@
+import { AtsDocEntry } from "@/components/ats-doc-entry";
 import { CadenceCard } from "@/components/cadence-card";
 import { CalloutCard } from "@/components/callout-card";
+import { HrDashboardEntry } from "@/components/hr-dashboard-entry";
 import { InDevelopmentBuilds } from "@/components/in-development-builds";
 import { Introduction } from "@/components/introduction";
 import { ItemList } from "@/components/item-list";
@@ -40,6 +42,7 @@ export default function Home() {
                   description:
                     "A workforce analytics dashboard developed as the capstone project for the HR Manager: Microsoft Data & Technology Certificate through Coursera. Demonstrates the application of data analysis and visualization to HR reporting and workforce insights.",
                   href: "https://docs.google.com/spreadsheets/d/1xydb9lLC6O47qOW5De18Mi-C3c-yWlS8rjHhfU9FtLQ/edit?gid=0#gid=0",
+                  render: (item) => <HrDashboardEntry item={item} />,
                 },
                 {
                   name: "ATS Standardization Doc",
@@ -47,6 +50,7 @@ export default function Home() {
                   description:
                     "A Standard Operating Procedure (SOP) outlining standardized ATS processes, configuration practices, and workflow consistency for talent acquisition operations.",
                   href: "https://docs.google.com/document/d/1re7U8DJnUrALLIlVKDwsGrlIlbvzBKPr_jee0HcW8HA/edit?tab=t.0",
+                  render: (item) => <AtsDocEntry item={item} />,
                 },
                 {
                   name: "Implementation Standardization Doc",
