@@ -34,8 +34,8 @@ const HR_DASHBOARD_URL =
   "https://docs.google.com/spreadsheets/d/1xydb9lLC6O47qOW5De18Mi-C3c-yWlS8rjHhfU9FtLQ/edit?gid=0#gid=0";
 const NOTION_DOCS_URL =
   "https://same-stamp-82f.notion.site/Documentation-Map-2be390d5ccca80eb9753f47d638f2ff5";
-const AI_DEVOPS_URL =
-  "https://www.notion.com/templates/ai-archetype-devops-system-pro";
+const AI_DEVOPS_TRACKER_URL =
+  "https://www.notion.com/templates/ai-dev-ops-tracker-lite";
 const CADENCE_URL = "https://www.cadencemetadata.com";
 const MUSIC_TRACKER_URL =
   "https://www.notion.com/templates/music-production-release-metadata-tracker";
@@ -73,10 +73,10 @@ const AREAS: ExperienceArea[] = [
       },
       ATS_PROJECT,
       {
-        name: "AI Archetype DevOps System: PRO",
+        name: "AI DevOps Tracker",
         detail:
-          "An advanced workflow management template for structuring AI-assisted development operations, project execution, and technical processes.",
-        href: AI_DEVOPS_URL,
+          "A project management template for organizing AI-assisted development, tracking tasks, and coordinating technical work.",
+        href: AI_DEVOPS_TRACKER_URL,
         external: true,
       },
     ],
