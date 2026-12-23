@@ -17,9 +17,12 @@ type RelatedProject = {
 
 type ExperienceArea = {
   id: string;
-  code: string;
-  tab: string;
+  number: string;
   title: string;
+  surface: {
+    active: string;
+    idle: string;
+  };
   summary: string;
   projects: RelatedProject[];
   skills: string[];
@@ -29,33 +32,52 @@ const ATS_DOC_URL =
   "https://docs.google.com/document/d/1re7U8DJnUrALLIlVKDwsGrlIlbvzBKPr_jee0HcW8HA/edit?tab=t.0";
 const HR_DASHBOARD_URL =
   "https://docs.google.com/spreadsheets/d/1xydb9lLC6O47qOW5De18Mi-C3c-yWlS8rjHhfU9FtLQ/edit?gid=0#gid=0";
+const NOTION_DOCS_URL =
+  "https://same-stamp-82f.notion.site/Documentation-Map-2be390d5ccca80eb9753f47d638f2ff5";
+const AI_DEVOPS_URL =
+  "https://www.notion.com/templates/ai-archetype-devops-system-pro";
+const CADENCE_URL = "https://www.cadencemetadata.com";
+const MUSIC_TRACKER_URL =
+  "https://www.notion.com/templates/music-production-release-metadata-tracker";
+const SYSTEMS_LAB_URL =
+  "https://lovable.dev/preview/BcT0cK4uziBfwEtBK1ArdTkPfVUbvWVc";
+const HRIS_CLI_URL =
+  "https://lovable.dev/preview/9q65pzKsQONms56ega04Z9yKZKtkYCbv";
+
+const ATS_PROJECT: RelatedProject = {
+  name: "ATS Standardization",
+  detail:
+    "Standardized ATS processes, configuration practices, and workflow consistency.",
+  href: ATS_DOC_URL,
+  external: true,
+};
 
 const AREAS: ExperienceArea[] = [
   {
     id: "people-ops",
-    code: "A",
-    tab: "People & Business",
-    title: "People & Business Operations",
+    number: "01",
+    title: "People & Business",
+    surface: {
+      active: "bg-area-people",
+      idle: "bg-area-people-soft group-hover:bg-area-people",
+    },
     summary:
-      "Talent coordination, recruitment operations, employee lifecycle processes, and People Ops.",
+      "Talent coordination, recruitment operations, lifecycle processes, People Ops, and ATS configuration.",
     projects: [
       {
-        name: "HR Portfolio / Projects",
+        name: "HR Dashboard",
         detail:
-          "HR systems implementation, process standardization, and workforce analytics.",
-        href: "#hr-portfolio-heading",
-      },
-      {
-        name: "ATS Standardization Doc",
-        detail:
-          "Standardized ATS processes, configuration practices, and workflow consistency.",
-        href: ATS_DOC_URL,
+          "Workforce analytics and HR reporting built for practical insight.",
+        href: HR_DASHBOARD_URL,
         external: true,
       },
+      ATS_PROJECT,
       {
-        name: "Implementation Standardization Doc",
+        name: "AI Archetype DevOps System: PRO",
         detail:
-          "A systems implementation SOP supported by situational examples.",
+          "An advanced workflow management template for structuring AI-assisted development operations, project execution, and technical processes.",
+        href: AI_DEVOPS_URL,
+        external: true,
       },
     ],
     skills: [
@@ -63,50 +85,45 @@ const AREAS: ExperienceArea[] = [
       "Recruitment Operations",
       "Employee Lifecycle",
       "People Ops",
+      "ATS Configuration",
     ],
   },
   {
     id: "systems-process",
-    code: "B",
-    tab: "Systems & Process",
-    title: "Systems & Process Improvement",
+    number: "02",
+    title: "Systems & Process Improvement / Documentation",
+    surface: {
+      active: "bg-area-systems",
+      idle: "bg-area-systems-soft group-hover:bg-area-systems",
+    },
     summary:
-      "ATS configuration, workflow design, process standardization, user experience, and troubleshooting.",
+      "Workflow design, process standardization, user experience, troubleshooting, and Learning & Development.",
     projects: [
       {
-        name: "ATS Standardization Doc",
+        name: "Notion Documentation",
         detail:
-          "ATS configuration, process consistency, and workflow documentation.",
-        href: ATS_DOC_URL,
+          "Supporting technical documentation, project notes, implementation decisions, and research.",
+        href: NOTION_DOCS_URL,
         external: true,
       },
-      {
-        name: "Implementation Standardization Doc",
-        detail:
-          "Implementation scenarios, operational considerations, and standardized approaches.",
-        href: "#hr-portfolio-heading",
-      },
-      {
-        name: "HR Dashboards",
-        detail:
-          "Workforce analytics and HR reporting built for practical insight.",
-        href: HR_DASHBOARD_URL,
-        external: true,
-      },
+      ATS_PROJECT,
     ],
     skills: [
-      "ATS Configuration",
       "Workflow Design",
       "Process Standardization",
       "User Experience",
       "Troubleshooting",
+      "Learning & Development",
     ],
   },
   {
     id: "technical-development",
-    code: "C",
-    tab: "Technical Projects",
-    title: "Technical Projects & Development",
+    number: "03",
+    title: "Technical Projects",
+    surface: {
+      active: "bg-area-technical",
+      idle: "bg-area-technical-soft group-hover:bg-area-technical",
+    },
     summary:
       "API integrations, database modeling, SaaS development, and application architecture.",
     projects: [
@@ -114,21 +131,29 @@ const AREAS: ExperienceArea[] = [
         name: "Cadence Metadata Hub",
         detail:
           "SaaS platform for music metadata management and collaborative administration.",
-        href: "https://www.cadencemetadata.com",
+        href: CADENCE_URL,
         external: true,
       },
       {
         name: "Music Production Release/Metadata Tracker",
         detail:
           "Project management database for music production workflows and metadata.",
-        href: "https://www.notion.com/templates/music-production-release-metadata-tracker",
+        href: MUSIC_TRACKER_URL,
         external: true,
       },
       {
-        name: "HR Portfolio",
+        name: "Systems Lab",
         detail:
-          "HR systems implementation, process standardization, and workforce analytics.",
-        href: "#hr-portfolio-heading",
+          "A multi-API integration workspace for exploring API architecture, data transformation, database interactions, and systems integration workflows.",
+        href: SYSTEMS_LAB_URL,
+        external: true,
+      },
+      {
+        name: "HRIS Filesystem CLI",
+        detail:
+          "A simulated HR information system for retrieving and navigating synthetic employee datasets with Linux-inspired terminal commands and filesystem paths.",
+        href: HRIS_CLI_URL,
+        external: true,
       },
     ],
     skills: [
@@ -173,22 +198,6 @@ function ArrowUpRight() {
   );
 }
 
-function ArrowDown() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="square"
-      className="size-2.5 transition-transform duration-200 group-hover:translate-y-0.5 motion-reduce:transition-none sm:size-3"
-    >
-      <path d="M8 3v10M4 9l4 4 4-4" />
-    </svg>
-  );
-}
-
 function ProjectRow({ project }: { project: RelatedProject }) {
   const content = (
     <>
@@ -202,7 +211,7 @@ function ProjectRow({ project }: { project: RelatedProject }) {
       </span>
       <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[7.5px] font-semibold uppercase tracking-[0.16em] text-foreground/55 sm:text-[8.5px]">
         {project.href ? (project.external ? "Open" : "Jump") : "Listed"}
-        {project.href ? project.external ? <ArrowUpRight /> : <ArrowDown /> : null}
+        {project.href ? project.external ? <ArrowUpRight /> : null : null}
       </span>
     </>
   );
@@ -266,10 +275,11 @@ export function AboutExperience() {
       <div
         role="tablist"
         aria-label="Areas of experience"
-        className="mt-3 grid grid-cols-3 gap-1.5 sm:mt-4 sm:gap-2"
+        className="mt-4 grid grid-cols-3 items-stretch gap-x-1.5 gap-y-3 sm:mt-5 sm:gap-x-2.5"
       >
         {AREAS.map((area, index) => {
           const selected = activeIndex === index;
+          const surface = selected ? area.surface.active : area.surface.idle;
 
           return (
             <button
@@ -285,25 +295,49 @@ export function AboutExperience() {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActiveIndex(index)}
               onKeyDown={(event) => handleTabKeyDown(event, index)}
-              className={`group flex min-h-[54px] flex-col items-start justify-between gap-1.5 border-2 px-2 py-2 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none sm:min-h-[62px] sm:px-2.5 ${
-                selected
-                  ? "border-foreground bg-foreground text-background focus-visible:outline-foreground"
-                  : "border-foreground/35 bg-background text-foreground hover:border-foreground hover:bg-foreground/[0.05] focus-visible:outline-foreground"
+              className={`group relative flex flex-col pt-5 text-left transition-transform duration-200 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-foreground motion-reduce:transition-none sm:pt-[22px] lg:pt-[26px] ${
+                selected ? "-translate-y-1" : "hover:-translate-y-0.5"
               }`}
             >
-              <span className="flex w-full items-center justify-between text-[7px] font-semibold uppercase leading-none tracking-[0.18em] sm:text-[8.5px]">
-                <span>{area.code}</span>
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-0 transition-[filter] duration-200 motion-reduce:transition-none ${
+                  selected
+                    ? "drop-shadow-[4px_4px_0_var(--foreground)]"
+                    : "drop-shadow-[2px_2px_0_rgba(10,10,10,0.35)] group-hover:drop-shadow-[3px_3px_0_var(--foreground)]"
+                }`}
+              >
                 <span
-                  aria-hidden="true"
-                  className={`size-1.5 border ${
-                    selected
-                      ? "border-background bg-background"
-                      : "border-foreground/50 group-hover:border-foreground"
-                  }`}
+                  className={`absolute inset-x-0 bottom-0 top-5 border-2 border-foreground sm:top-[22px] lg:top-[26px] ${surface}`}
+                />
+                <span className="absolute left-0 top-0 h-[22px] w-11 sm:h-6 sm:w-14 lg:h-7 lg:w-16">
+                  <span className="die-cut absolute inset-0 bg-foreground [--cut:9px] sm:[--cut:11px] lg:[--cut:12px]" />
+                  <span
+                    className={`die-cut absolute inset-0.5 [--cut:7px] sm:[--cut:9px] lg:[--cut:10px] ${surface}`}
+                  />
+                </span>
+                <span
+                  className={`absolute left-0.5 top-5 h-0.5 w-10 sm:top-[22px] sm:w-[52px] lg:top-[26px] lg:w-[60px] ${surface}`}
                 />
               </span>
-              <span className="text-[8.5px] font-semibold uppercase leading-[1.15] tracking-[0.02em] text-balance sm:text-[11px]">
-                {area.tab}
+
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute left-0 top-0 z-20 flex h-[22px] w-11 items-center pl-2 font-sans text-[9px] font-bold leading-none tracking-[0.04em] text-foreground sm:h-6 sm:w-14 sm:pl-2.5 sm:text-[11px] lg:h-7 lg:w-16 lg:text-[12px]"
+              >
+                {area.number}
+              </span>
+
+              <span className="relative z-10 flex min-h-[64px] flex-1 flex-col justify-end px-1 pb-1.5 pt-4 sm:min-h-[84px] sm:px-1.5 sm:pb-2 sm:pt-5 lg:min-h-[112px] lg:px-2.5 lg:pb-2.5 lg:pt-6">
+                <span
+                  aria-hidden="true"
+                  className={`absolute right-1.5 top-1.5 size-1.5 border border-foreground transition-colors duration-200 motion-reduce:transition-none sm:right-2 sm:top-2 sm:size-2 ${
+                    selected ? "bg-foreground" : "bg-transparent"
+                  }`}
+                />
+                <span className="block font-display text-[7.5px] uppercase leading-[0.94] tracking-[0.005em] text-foreground text-balance break-words sm:text-[11px] md:text-[13px] lg:text-[20px] xl:text-[24px]">
+                  {area.title}
+                </span>
               </span>
             </button>
           );
@@ -314,7 +348,7 @@ export function AboutExperience() {
         activeIndex={activeIndex}
         transition={reduceMotion ? { duration: 0 } : PANEL_TRANSITION}
         variants={PANEL_VARIANTS}
-        className="mt-3 sm:mt-4"
+        className="mt-4 sm:mt-5"
       >
         {AREAS.map((area) => (
           <div
@@ -325,10 +359,8 @@ export function AboutExperience() {
             tabIndex={0}
             className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
           >
-            <h4 className="font-display text-[13px] uppercase leading-none tracking-[0.01em] text-balance sm:text-[19px]">
-              {area.title}
-            </h4>
-            <p className="mt-1.5 text-[12.5px] leading-relaxed text-charcoal text-pretty sm:mt-2 sm:text-sm">
+            <h4 className="sr-only">{area.title}</h4>
+            <p className="max-w-[64ch] text-[12.5px] leading-relaxed text-charcoal text-pretty sm:text-sm">
               {area.summary}
             </p>
 

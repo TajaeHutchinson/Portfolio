@@ -13,13 +13,6 @@ const SECTIONS = [
   { id: "about-monitor", index: "03", nav: "Monitor" },
 ] as const;
 
-const DOMAINS = [
-  "People Operations",
-  "HR Technology",
-  "Systems & Process",
-  "Technical Development",
-];
-
 const SCROLL_SPRING = {
   stiffness: 260,
   damping: 32,
@@ -35,7 +28,7 @@ function SectionHeading({
   id: string;
   index: string;
   title: string;
-  meta: string;
+  meta?: string;
 }) {
   return (
     <div className="flex items-center gap-2">
@@ -54,9 +47,11 @@ function SectionHeading({
         </span>
       </h3>
       <span aria-hidden="true" className="h-px flex-1 bg-foreground/25" />
-      <span className="hidden text-[8px] font-semibold uppercase tracking-[0.2em] text-foreground/45 sm:inline sm:text-[9px]">
-        {meta}
-      </span>
+      {meta ? (
+        <span className="hidden text-[8px] font-semibold uppercase tracking-[0.2em] text-foreground/45 sm:inline sm:text-[9px]">
+          {meta}
+        </span>
+      ) : null}
     </div>
   );
 }
@@ -220,73 +215,24 @@ export function AboutProfile() {
                   id="about-profile-heading"
                   index="01"
                   title="Profile"
-                  meta="Identity record"
                 />
 
-                <div className="mt-3 grid grid-cols-1 gap-3 sm:mt-4 sm:grid-cols-[minmax(0,1fr)_168px] sm:items-start sm:gap-5">
-                  <div className="flex min-w-0 flex-col gap-2 sm:gap-2.5">
-                    <p className="font-display text-[1.4rem] uppercase leading-[0.94] tracking-[-0.01em] text-balance sm:text-[2rem]">
-                      HR systems, built end to end.
-                    </p>
-                    <p className="text-[13px] leading-relaxed text-charcoal text-pretty sm:text-sm">
-                      {
-                        "Hi, I'm Tajae. I work where People Operations, HR technology, and technical development meet — turning manual processes into documented workflows and working tools."
-                      }
-                    </p>
-                  </div>
+                <div className="mt-3 flex flex-col gap-3 sm:mt-4 sm:grid sm:grid-cols-[minmax(0,1fr)_128px] sm:items-center sm:gap-5 lg:grid-cols-[minmax(0,1fr)_176px]">
+                  <p className="text-[13px] leading-relaxed text-charcoal text-pretty sm:text-sm lg:text-[15px]">
+                    {
+                      "Hi, I'm Tajae. I work where People Operations, HR technology, and technical development meet — turning manual processes into documented workflows and working tools."
+                    }
+                  </p>
 
-                  <aside
-                    aria-label="Profile record"
-                    className="flex min-w-0 flex-col items-stretch gap-2 border-2 border-foreground bg-background p-2 shadow-[4px_4px_0_var(--foreground)] sm:gap-2.5 sm:p-2.5"
-                  >
-                    <div className="relative h-20 w-full overflow-hidden border border-foreground bg-line sm:h-[88px]">
-                      <Image
-                        src="/images/portrait-sticker.png"
-                        alt=""
-                        fill
-                        loading="eager"
-                        sizes="(min-width: 640px) 150px, 146px"
-                        className="scale-[1.8] object-cover object-[50%_46%] grayscale contrast-110"
-                      />
-                      <span className="absolute bottom-0 left-0 bg-foreground px-1 py-0.5 font-sans text-[6px] font-semibold uppercase leading-none tracking-[0.14em] text-background sm:text-[7px]">
-                        ID / TH—001
-                      </span>
-                    </div>
-
-                    <dl className="flex min-w-0 flex-col gap-1 font-sans text-[7.5px] font-semibold uppercase leading-tight tracking-[0.08em] sm:gap-1.5 sm:text-[8px]">
-                      <div className="flex items-start justify-between gap-2 border-b border-foreground/15 pb-1">
-                        <dt className="shrink-0 text-foreground/45">File</dt>
-                        <dd className="min-w-0 text-right tabular-nums">TH—001</dd>
-                      </div>
-                      <div className="flex items-start justify-between gap-2 border-b border-foreground/15 pb-1">
-                        <dt className="shrink-0 text-foreground/45">Practice</dt>
-                        <dd className="min-w-0 text-right">HR Systems / Ops</dd>
-                      </div>
-                      <div className="flex items-start justify-between gap-2">
-                        <dt className="shrink-0 text-foreground/45">Method</dt>
-                        <dd className="min-w-0 text-right">Document → Build</dd>
-                      </div>
-                    </dl>
-                  </aside>
+                  <Image
+                    src="/images/portrait-sticker.png"
+                    alt="Black-and-white portrait of Tajae smiling, printed on a round peeling sticker"
+                    width={524}
+                    height={537}
+                    sizes="(min-width: 1024px) 176px, 128px"
+                    className="h-auto w-32 self-end sm:w-full"
+                  />
                 </div>
-
-                <ul
-                  aria-label="Core disciplines"
-                  className="mt-3.5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 border-y border-foreground/20 py-2 sm:mt-4 sm:gap-x-4 sm:py-2.5"
-                >
-                  {DOMAINS.map((domain) => (
-                    <li
-                      key={domain}
-                      className="flex items-center gap-1.5 text-[8px] font-semibold uppercase leading-none tracking-[0.14em] text-foreground/75 sm:text-[9.5px]"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="size-1.5 shrink-0 bg-foreground"
-                      />
-                      {domain}
-                    </li>
-                  ))}
-                </ul>
               </section>
 
               <section
@@ -301,7 +247,6 @@ export function AboutProfile() {
                   id="about-experience-heading"
                   index="02"
                   title="Areas of Experience"
-                  meta="Capabilities"
                 />
                 <AboutExperience />
               </section>

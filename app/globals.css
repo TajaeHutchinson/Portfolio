@@ -6,6 +6,12 @@
   --charcoal: #151515;
   --muted: #8a8a88;
   --line: #d2d2ce;
+  --area-people: #b3aa9d;
+  --area-people-soft: #cbc4b9;
+  --area-systems: #d8c8ae;
+  --area-systems-soft: #e6ddcd;
+  --area-technical: #beb2e0;
+  --area-technical-soft: #d5cfe9;
 }
 
 @theme inline {
@@ -14,6 +20,12 @@
   --color-charcoal: var(--charcoal);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-area-people: var(--area-people);
+  --color-area-people-soft: var(--area-people-soft);
+  --color-area-systems: var(--area-systems);
+  --color-area-systems-soft: var(--area-systems-soft);
+  --color-area-technical: var(--area-technical);
+  --color-area-technical-soft: var(--area-technical-soft);
   --font-sans: var(--font-inter);
   --font-display: var(--font-anton);
   --radius: 0.125rem;
