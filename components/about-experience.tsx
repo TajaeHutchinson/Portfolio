@@ -19,13 +19,15 @@ type ExperienceArea = {
   id: string;
   number: string;
   title: string;
+  expandedHeading: string;
+  tagline: string;
   surface: {
     active: string;
     idle: string;
   };
-  summary: string;
   projects: RelatedProject[];
-  skills: string[];
+  technicalSkills: string[];
+  systems: string[];
 };
 
 const ATS_DOC_URL =
@@ -34,8 +36,8 @@ const HR_DASHBOARD_URL =
   "https://docs.google.com/spreadsheets/d/1xydb9lLC6O47qOW5De18Mi-C3c-yWlS8rjHhfU9FtLQ/edit?gid=0#gid=0";
 const NOTION_DOCS_URL =
   "https://same-stamp-82f.notion.site/Documentation-Map-2be390d5ccca80eb9753f47d638f2ff5";
-const AI_DEVOPS_TRACKER_URL =
-  "https://www.notion.com/templates/ai-dev-ops-tracker-lite";
+const AI_DEVOPS_URL =
+  "https://www.notion.com/templates/ai-archetype-devops-system-pro";
 const CADENCE_URL = "https://www.cadencemetadata.com";
 const MUSIC_TRACKER_URL =
   "https://www.notion.com/templates/music-production-release-metadata-tracker";
@@ -61,8 +63,9 @@ const AREAS: ExperienceArea[] = [
       active: "bg-area-people",
       idle: "bg-area-people-soft group-hover:bg-area-people",
     },
-    summary:
-      "Talent coordination, recruitment operations, lifecycle processes, People Ops, and ATS configuration.",
+    expandedHeading: "People & Business Operations",
+    tagline:
+      "People Ops, lifecycle processes, recruitment operations, and ATS configuration.",
     projects: [
       {
         name: "HR Dashboard",
@@ -73,31 +76,33 @@ const AREAS: ExperienceArea[] = [
       },
       ATS_PROJECT,
       {
-        name: "AI DevOps Tracker",
+        name: "AI Archetype DevOps System: PRO",
         detail:
-          "A project management template for organizing AI-assisted development, tracking tasks, and coordinating technical work.",
-        href: AI_DEVOPS_TRACKER_URL,
+          "An advanced workflow management template for structuring AI-assisted development operations, project execution, and technical processes.",
+        href: AI_DEVOPS_URL,
         external: true,
       },
     ],
-    skills: [
+    technicalSkills: [
       "Talent Coordination",
       "Recruitment Operations",
-      "Employee Lifecycle",
-      "People Ops",
       "ATS Configuration",
+      "HRIS Implementation",
+      "Lifecycle Processes",
     ],
+    systems: ["Greenhouse", "ADP", "Oracle", "Ashby", "Workday"],
   },
   {
     id: "systems-process",
     number: "02",
-    title: "Systems & Process Improvement / Documentation",
+    title: "Systems & Process",
     surface: {
       active: "bg-area-systems",
       idle: "bg-area-systems-soft group-hover:bg-area-systems",
     },
-    summary:
-      "Workflow design, process standardization, user experience, troubleshooting, and Learning & Development.",
+    expandedHeading: "Systems & Process Improvement",
+    tagline:
+      "Workflow design, process documentation, standardization, user experience, and Learning & Development.",
     projects: [
       {
         name: "Notion Documentation",
@@ -108,13 +113,16 @@ const AREAS: ExperienceArea[] = [
       },
       ATS_PROJECT,
     ],
-    skills: [
+    technicalSkills: [
       "Workflow Design",
       "Process Standardization",
+      "Documentation",
+      "Data Governance",
       "User Experience",
       "Troubleshooting",
       "Learning & Development",
     ],
+    systems: ["Notion", "Lovable", "ChatGPT", "Claude", "GitLab", "Miro"],
   },
   {
     id: "technical-development",
@@ -124,8 +132,9 @@ const AREAS: ExperienceArea[] = [
       active: "bg-area-technical",
       idle: "bg-area-technical-soft group-hover:bg-area-technical",
     },
-    summary:
-      "API integrations, database modeling, SaaS development, and application architecture.",
+    expandedHeading: "Technical Projects & Development",
+    tagline:
+      "API integrations, database modeling, application development, and systems architecture.",
     projects: [
       {
         name: "Cadence Metadata Hub",
@@ -156,11 +165,20 @@ const AREAS: ExperienceArea[] = [
         external: true,
       },
     ],
-    skills: [
-      "API Integrations",
+    technicalSkills: [
+      "REST API",
+      "API Integration",
+      "SQL",
       "Database Modeling",
-      "SaaS Development",
-      "Application Architecture",
+      "Application Development",
+      "React Components",
+    ],
+    systems: [
+      "Third-Party APIs",
+      "Supabase",
+      "Linux",
+      "Ollama",
+      "React Components",
     ],
   },
 ];
@@ -359,14 +377,16 @@ export function AboutExperience() {
             tabIndex={0}
             className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
           >
-            <h4 className="sr-only">{area.title}</h4>
-            <p className="max-w-[64ch] text-[12.5px] leading-relaxed text-charcoal text-pretty sm:text-sm">
-              {area.summary}
+            <h4 className="font-display text-[17px] uppercase leading-[1.02] tracking-[0.01em] text-ink-soft text-balance sm:text-[20px] lg:text-[21px]">
+              {area.expandedHeading}
+            </h4>
+            <p className="mt-1.5 max-w-[64ch] text-[12px] leading-relaxed text-charcoal/80 text-pretty sm:text-[13px]">
+              {area.tagline}
             </p>
 
-            <div className="mt-3 grid grid-cols-1 gap-3 border-t border-foreground/20 pt-3 sm:mt-4 sm:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] sm:gap-5">
+            <div className="mt-3 grid grid-cols-1 gap-3 border-t border-foreground/20 pt-3 sm:mt-4 sm:grid-cols-2 sm:gap-5">
               <div className="min-w-0">
-                <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-foreground/55 sm:text-[9px]">
+                <p className="text-[8px] font-bold uppercase tracking-[0.2em] text-foreground sm:text-[9px]">
                   Related projects
                 </p>
                 <ul className="mt-1.5 flex flex-col">
@@ -382,19 +402,41 @@ export function AboutExperience() {
               </div>
 
               <div className="min-w-0">
-                <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-foreground/55 sm:text-[9px]">
-                  Hard skills
+                <p className="text-[8px] font-bold uppercase tracking-[0.2em] text-foreground sm:text-[9px]">
+                  Skills
                 </p>
-                <ul className="mt-1.5 flex flex-wrap gap-1">
-                  {area.skills.map((skill) => (
-                    <li
-                      key={skill}
-                      className="border border-foreground/35 px-1.5 py-1 text-[8px] font-semibold uppercase leading-none tracking-[0.06em] sm:text-[9px]"
-                    >
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
+
+                <div className="mt-1.5">
+                  <p className="text-[7.5px] font-semibold uppercase tracking-[0.16em] text-foreground/60 sm:text-[8px]">
+                    Technical skills
+                  </p>
+                  <ul className="mt-1 flex flex-wrap gap-1">
+                    {area.technicalSkills.map((skill) => (
+                      <li
+                        key={skill}
+                        className="border border-foreground/35 px-1.5 py-1 text-[8px] font-semibold uppercase leading-none tracking-[0.06em] sm:text-[9px]"
+                      >
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-2.5">
+                  <p className="text-[7.5px] font-semibold uppercase tracking-[0.16em] text-foreground/60 sm:text-[8px]">
+                    Systems
+                  </p>
+                  <ul className="mt-1 flex flex-wrap gap-1">
+                    {area.systems.map((system) => (
+                      <li
+                        key={system}
+                        className="border border-foreground/15 bg-foreground/[0.07] px-1.5 py-1 text-[8px] font-semibold uppercase leading-none tracking-[0.06em] sm:text-[9px]"
+                      >
+                        {system}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
