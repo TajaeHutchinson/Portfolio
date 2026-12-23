@@ -295,7 +295,7 @@ export function AboutExperience() {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActiveIndex(index)}
               onKeyDown={(event) => handleTabKeyDown(event, index)}
-              className={`group relative flex flex-col pt-5 text-left transition-transform duration-200 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-foreground motion-reduce:transition-none sm:pt-[22px] lg:pt-[26px] ${
+              className={`group relative flex flex-col pt-4 text-left transition-transform duration-200 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-foreground motion-reduce:transition-none sm:pt-5 lg:pt-[22px] ${
                 selected ? "-translate-y-1" : "hover:-translate-y-0.5"
               }`}
             >
@@ -303,39 +303,39 @@ export function AboutExperience() {
                 aria-hidden="true"
                 className={`pointer-events-none absolute inset-0 transition-[filter] duration-200 motion-reduce:transition-none ${
                   selected
-                    ? "drop-shadow-[4px_4px_0_var(--foreground)]"
-                    : "drop-shadow-[2px_2px_0_rgba(10,10,10,0.35)] group-hover:drop-shadow-[3px_3px_0_var(--foreground)]"
+                    ? "drop-shadow-[3px_3px_0_var(--foreground)]"
+                    : "drop-shadow-[2px_2px_0_rgba(10,10,10,0.3)] group-hover:drop-shadow-[3px_3px_0_var(--foreground)]"
                 }`}
               >
                 <span
-                  className={`absolute inset-x-0 bottom-0 top-5 border-2 border-foreground sm:top-[22px] lg:top-[26px] ${surface}`}
+                  className={`absolute inset-x-0 bottom-0 top-4 border-2 border-foreground sm:top-5 lg:top-[22px] ${surface}`}
                 />
-                <span className="absolute left-0 top-0 h-[22px] w-11 sm:h-6 sm:w-14 lg:h-7 lg:w-16">
-                  <span className="die-cut absolute inset-0 bg-foreground [--cut:9px] sm:[--cut:11px] lg:[--cut:12px]" />
+                <span className="absolute left-0 top-0 h-[18px] w-9 sm:h-[22px] sm:w-11 lg:h-6 lg:w-12">
+                  <span className="die-cut absolute inset-0 bg-foreground [--cut:7px] sm:[--cut:9px] lg:[--cut:10px]" />
                   <span
-                    className={`die-cut absolute inset-0.5 [--cut:7px] sm:[--cut:9px] lg:[--cut:10px] ${surface}`}
+                    className={`die-cut absolute inset-0.5 [--cut:5px] sm:[--cut:7px] lg:[--cut:8px] ${surface}`}
                   />
                 </span>
                 <span
-                  className={`absolute left-0.5 top-5 h-0.5 w-10 sm:top-[22px] sm:w-[52px] lg:top-[26px] lg:w-[60px] ${surface}`}
+                  className={`absolute left-0.5 top-4 h-0.5 w-8 sm:top-5 sm:w-10 lg:top-[22px] lg:w-11 ${surface}`}
                 />
               </span>
 
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute left-0 top-0 z-20 flex h-[22px] w-11 items-center pl-2 font-sans text-[9px] font-bold leading-none tracking-[0.04em] text-foreground sm:h-6 sm:w-14 sm:pl-2.5 sm:text-[11px] lg:h-7 lg:w-16 lg:text-[12px]"
+                className="pointer-events-none absolute left-0 top-0 z-20 flex h-[18px] w-9 items-center pl-1.5 font-sans text-[7px] font-medium leading-none tracking-[0.04em] text-ink-soft/80 sm:h-[22px] sm:w-11 sm:pl-2 sm:text-[8.5px] lg:h-6 lg:w-12 lg:pl-2.5 lg:text-[10px]"
               >
                 {area.number}
               </span>
 
-              <span className="relative z-10 flex min-h-[64px] flex-1 flex-col justify-end px-1 pb-1.5 pt-4 sm:min-h-[84px] sm:px-1.5 sm:pb-2 sm:pt-5 lg:min-h-[112px] lg:px-2.5 lg:pb-2.5 lg:pt-6">
+              <span className="relative z-10 flex min-h-14 flex-1 flex-col justify-end px-1 pb-1.5 pt-3 sm:min-h-[72px] sm:px-1.5 sm:pb-2 sm:pt-3.5 lg:min-h-[88px] lg:px-2 lg:pb-2 lg:pt-4">
                 <span
                   aria-hidden="true"
-                  className={`absolute right-1.5 top-1.5 size-1.5 border border-foreground transition-colors duration-200 motion-reduce:transition-none sm:right-2 sm:top-2 sm:size-2 ${
-                    selected ? "bg-foreground" : "bg-transparent"
+                  className={`absolute right-1.5 top-1.5 size-1.5 border border-ink-soft/60 transition-colors duration-200 motion-reduce:transition-none sm:right-2 sm:top-2 sm:size-1.5 lg:size-[7px] ${
+                    selected ? "bg-ink-soft" : "bg-transparent"
                   }`}
                 />
-                <span className="block font-display text-[7.5px] uppercase leading-[0.94] tracking-[0.005em] text-foreground text-balance break-words sm:text-[11px] md:text-[13px] lg:text-[20px] xl:text-[24px]">
+                <span className="block font-display text-[7.5px] uppercase leading-[0.94] tracking-[0.005em] text-ink-soft text-balance break-words sm:text-[10px] md:text-[11.5px] lg:text-[16px] xl:text-[18px]">
                   {area.title}
                 </span>
               </span>

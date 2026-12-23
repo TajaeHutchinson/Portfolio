@@ -4,20 +4,22 @@
   --background: #eeeeeb;
   --foreground: #0a0a0a;
   --charcoal: #151515;
+  --ink-soft: #3b3936;
   --muted: #8a8a88;
   --line: #d2d2ce;
-  --area-people: #b3aa9d;
-  --area-people-soft: #cbc4b9;
-  --area-systems: #d8c8ae;
-  --area-systems-soft: #e6ddcd;
-  --area-technical: #beb2e0;
-  --area-technical-soft: #d5cfe9;
+  --area-people: #e9d0c4;
+  --area-people-soft: #f3e6df;
+  --area-systems: #e8ddc7;
+  --area-systems-soft: #f2ecdf;
+  --area-technical: #d9d5e7;
+  --area-technical-soft: #e9e7f1;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-charcoal: var(--charcoal);
+  --color-ink-soft: var(--ink-soft);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-area-people: var(--area-people);
