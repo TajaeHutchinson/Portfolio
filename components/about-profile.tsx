@@ -220,7 +220,7 @@ export function AboutProfile() {
                 <div className="mt-3 flex flex-col gap-3 sm:mt-4 sm:grid sm:grid-cols-[minmax(0,1fr)_128px] sm:items-center sm:gap-5 lg:grid-cols-[minmax(0,1fr)_176px]">
                   <p className="text-[13px] leading-relaxed text-charcoal text-pretty sm:text-sm lg:text-[15px]">
                     {
-                      "Hi, I'm Tajae. I work where People Operations, HR technology, and technical development meet — turning manual processes into documented workflows and working tools."
+                      "Hi, I'm Tajae. Big fan of HR/Recruitment operations and systems. Workflow and HRIS nerd. Even bigger nerd for operating systems. Currently building tools that bridge those worlds together."
                     }
                   </p>
 
