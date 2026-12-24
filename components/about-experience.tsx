@@ -26,7 +26,8 @@ type ExperienceArea = {
     idle: string;
   };
   projects: RelatedProject[];
-  technicalSkills: string[];
+  skills: string[];
+  systemsHeading: string;
   systems: string[];
 };
 
@@ -36,8 +37,10 @@ const HR_DASHBOARD_URL =
   "https://docs.google.com/spreadsheets/d/1xydb9lLC6O47qOW5De18Mi-C3c-yWlS8rjHhfU9FtLQ/edit?gid=0#gid=0";
 const NOTION_DOCS_URL =
   "https://same-stamp-82f.notion.site/Documentation-Map-2be390d5ccca80eb9753f47d638f2ff5";
-const AI_DEVOPS_URL =
+const AI_DEV_OPS_TRACKER_URL =
   "https://www.notion.com/templates/ai-dev-ops-tracker-lite";
+const AI_ARCHETYPE_PRO_URL =
+  "https://www.notion.com/templates/ai-archetype-devops-system-pro";
 const CADENCE_URL = "https://www.cadencemetadata.com";
 const MUSIC_TRACKER_URL =
   "https://www.notion.com/templates/music-production-release-metadata-tracker";
@@ -54,6 +57,22 @@ const ATS_PROJECT: RelatedProject = {
   external: true,
 };
 
+const AI_DEV_OPS_TRACKER_PROJECT: RelatedProject = {
+  name: "AI Dev Ops Tracker",
+  detail:
+    "A project management template for organizing AI-assisted development, tracking tasks, and coordinating technical work.",
+  href: AI_DEV_OPS_TRACKER_URL,
+  external: true,
+};
+
+const AI_ARCHETYPE_PROJECT: RelatedProject = {
+  name: "AI Archetype DevOps System: PRO",
+  detail:
+    "An advanced workflow management template for structuring AI-assisted development operations, project execution, and technical processes.",
+  href: AI_ARCHETYPE_PRO_URL,
+  external: true,
+};
+
 const AREAS: ExperienceArea[] = [
   {
     id: "people-ops",
@@ -67,6 +86,7 @@ const AREAS: ExperienceArea[] = [
     tagline:
       "People Ops, lifecycle processes, recruitment operations, and ATS configuration.",
     projects: [
+      ATS_PROJECT,
       {
         name: "HR Dashboard",
         detail:
@@ -74,23 +94,16 @@ const AREAS: ExperienceArea[] = [
         href: HR_DASHBOARD_URL,
         external: true,
       },
-      ATS_PROJECT,
-      {
-        name: "AI DevOps Tracker",
-        detail:
-          "A project management template for organizing AI-assisted development, tracking tasks, and coordinating technical work.",
-        href: AI_DEVOPS_URL,
-        external: true,
-      },
     ],
-    technicalSkills: [
+    skills: [
       "Talent Coordination",
       "Recruitment Operations",
       "ATS Configuration",
       "HRIS Implementation",
       "Lifecycle Processes",
     ],
-    systems: ["Greenhouse", "ADP", "Oracle", "Ashby", "Workday"],
+    systemsHeading: "Systems",
+    systems: ["Greenhouse", "Workday", "ADP", "Ashby", "Oracle HCM"],
   },
   {
     id: "systems-process",
@@ -102,8 +115,9 @@ const AREAS: ExperienceArea[] = [
     },
     expandedHeading: "Systems & Process Improvement",
     tagline:
-      "Workflow design, process documentation, standardization, user experience, and Learning & Development.",
+      "Workflow design, process documentation, standardization, user experience, and systems implementation.",
     projects: [
+      AI_DEV_OPS_TRACKER_PROJECT,
       {
         name: "Notion Documentation",
         detail:
@@ -111,18 +125,19 @@ const AREAS: ExperienceArea[] = [
         href: NOTION_DOCS_URL,
         external: true,
       },
-      ATS_PROJECT,
+      AI_ARCHETYPE_PROJECT,
     ],
-    technicalSkills: [
+    skills: [
       "Workflow Design",
       "Process Standardization",
+      "Systems Implementation",
       "Documentation",
       "Data Governance",
       "User Experience",
       "Troubleshooting",
-      "Learning & Development",
     ],
-    systems: ["Notion", "Lovable", "ChatGPT", "Claude", "GitLab", "Miro"],
+    systemsHeading: "Systems",
+    systems: ["Notion", "GitLab", "Miro", "Lovable", "ChatGPT", "Claude"],
   },
   {
     id: "technical-development",
@@ -134,20 +149,13 @@ const AREAS: ExperienceArea[] = [
     },
     expandedHeading: "Technical Projects & Development",
     tagline:
-      "API integrations, database modeling, application development, and systems architecture.",
+      "API integrations, database modeling, application development, and application architecture.",
     projects: [
       {
         name: "Cadence Metadata Hub",
         detail:
           "SaaS platform for music metadata management and collaborative administration.",
         href: CADENCE_URL,
-        external: true,
-      },
-      {
-        name: "Music Production Release/Metadata Tracker",
-        detail:
-          "Project management database for music production workflows and metadata.",
-        href: MUSIC_TRACKER_URL,
         external: true,
       },
       {
@@ -164,21 +172,32 @@ const AREAS: ExperienceArea[] = [
         href: HRIS_CLI_URL,
         external: true,
       },
+      {
+        name: "Music Production Release/Metadata Tracker",
+        detail:
+          "Project management database for music production workflows and metadata.",
+        href: MUSIC_TRACKER_URL,
+        external: true,
+      },
     ],
-    technicalSkills: [
-      "REST API",
-      "API Integration",
+    skills: [
+      "REST API Integration",
       "SQL",
-      "Database Modeling",
+      "Relational Database Modeling",
+      "Data Transformation",
       "Application Development",
-      "React Components",
+      "Component-Based Development",
+      "Systems Integration",
+      "Serverless Functions",
     ],
+    systemsHeading: "Systems & Technologies",
     systems: [
-      "Third-Party APIs",
       "Supabase",
+      "PostgreSQL",
+      "React",
+      "TypeScript",
       "Linux",
       "Ollama",
-      "React Components",
     ],
   },
 ];
@@ -406,25 +425,20 @@ export function AboutExperience() {
                   Skills
                 </p>
 
-                <div className="mt-1.5">
-                  <p className="text-[7.5px] font-semibold uppercase tracking-[0.16em] text-foreground/60 sm:text-[8px]">
-                    Technical skills
-                  </p>
-                  <ul className="mt-1 flex flex-wrap gap-1">
-                    {area.technicalSkills.map((skill) => (
-                      <li
-                        key={skill}
-                        className="border border-foreground/35 px-1.5 py-1 text-[8px] font-semibold uppercase leading-none tracking-[0.06em] sm:text-[9px]"
-                      >
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <ul className="mt-1.5 flex flex-wrap gap-1">
+                  {area.skills.map((skill) => (
+                    <li
+                      key={skill}
+                      className="border border-foreground/35 px-1.5 py-1 text-[8px] font-semibold uppercase leading-none tracking-[0.06em] sm:text-[9px]"
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
 
                 <div className="mt-2.5">
                   <p className="text-[7.5px] font-semibold uppercase tracking-[0.16em] text-foreground/60 sm:text-[8px]">
-                    Systems
+                    {area.systemsHeading}
                   </p>
                   <ul className="mt-1 flex flex-wrap gap-1">
                     {area.systems.map((system) => (
