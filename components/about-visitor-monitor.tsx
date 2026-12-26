@@ -126,10 +126,10 @@ export function AboutVisitorMonitor() {
               <p className="whitespace-nowrap text-[7.5px] font-semibold uppercase leading-none tracking-[0.2em] text-background/60 sm:text-[9px]">
                 Monthly visits
               </p>
-              <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[6.5px] font-semibold uppercase leading-none tracking-[0.16em] text-background/50 sm:text-[7.5px]">
+              <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-[#5fd38d]/30 bg-[#5fd38d]/12 px-1.5 py-1 text-[8px] font-bold uppercase leading-none tracking-[0.14em] text-[#9ff0c1] sm:gap-1.5 sm:px-2 sm:py-1.5 sm:text-[10px] sm:tracking-[0.16em]">
                 <span
                   aria-hidden="true"
-                  className="size-1 shrink-0 rounded-full bg-[#5fd38d]"
+                  className="size-1.5 shrink-0 rounded-full bg-[#5fd38d] sm:size-2"
                 />
                 Live
               </span>
