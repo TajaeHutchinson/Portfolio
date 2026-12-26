@@ -4,30 +4,32 @@ import { useEffect, useRef, useState } from "react";
 import useSWR from "swr";
 
 type MonitorStats = {
-  visitors: number;
-  notes: number;
+  monthlyVisits: number | undefined;
+  lifetimeVisits: number | undefined;
 };
 
 type NoteStatus = "idle" | "sending" | "sent";
 
 const MAX_NOTE_LENGTH = 280;
 
-async function fetchMonitorStats(): Promise<MonitorStats> {
-  const [visitsResponse, notesResponse] = await Promise.all([
-    fetch("/api/visits"),
-    fetch("/api/notes"),
-  ]);
+function toCount(value: unknown) {
+  const count = Number(value);
 
-  if (!visitsResponse.ok || !notesResponse.ok) {
+  return Number.isFinite(count) ? count : undefined;
+}
+
+async function fetchMonitorStats(): Promise<MonitorStats> {
+  const response = await fetch("/api/visits");
+
+  if (!response.ok) {
     throw new Error("Monitor unavailable");
   }
 
-  const visits = await visitsResponse.json();
-  const notes = await notesResponse.json();
+  const visits = await response.json();
 
   return {
-    visitors: Number(visits.total_views),
-    notes: Array.isArray(notes) ? notes.length : 0,
+    monthlyVisits: toCount(visits.monthly_views ?? visits.monthly_visits),
+    lifetimeVisits: toCount(visits.total_views ?? visits.lifetime_visits),
   };
 }
 
@@ -118,28 +120,25 @@ export function AboutVisitorMonitor() {
   return (
     <div className="mt-3 sm:mt-4">
       <div className="border-2 border-foreground bg-foreground text-background">
-        <div className="grid grid-cols-2 divide-x divide-background/20">
-          <div className="min-w-0 px-2.5 py-3 sm:px-4 sm:py-4">
+        <div className="flex items-end justify-between gap-4 px-2.5 py-3 sm:px-4 sm:py-4">
+          <div className="min-w-0">
             <p className="text-[7.5px] font-semibold uppercase leading-none tracking-[0.2em] text-background/60 sm:text-[9px]">
-              Visitors
+              Monthly visits
             </p>
-            <p className="mt-2 font-display text-[2rem] leading-[0.85] tabular-nums sm:text-[3rem]">
-              {formatCount(data?.visitors)}
+            <p className="mt-2 font-display text-[2.5rem] leading-[0.82] tabular-nums sm:text-[3.75rem]">
+              {formatCount(data?.monthlyVisits)}
             </p>
             <p className="mt-1.5 text-[7.5px] font-semibold uppercase leading-none tracking-[0.14em] text-background/45 sm:text-[8px]">
-              Page visits recorded
+              Visits this month
             </p>
           </div>
 
-          <div className="min-w-0 px-2.5 py-3 sm:px-4 sm:py-4">
-            <p className="text-[7.5px] font-semibold uppercase leading-none tracking-[0.2em] text-background/60 sm:text-[9px]">
-              Notes received
+          <div className="shrink-0 pb-0.5 text-right">
+            <p className="text-[7px] font-semibold uppercase leading-none tracking-[0.16em] text-background/55 sm:text-[8px]">
+              Lifetime visits
             </p>
-            <p className="mt-2 font-display text-[2rem] leading-[0.85] tabular-nums sm:text-[3rem]">
-              {formatCount(data?.notes)}
-            </p>
-            <p className="mt-1.5 text-[7.5px] font-semibold uppercase leading-none tracking-[0.14em] text-background/45 sm:text-[8px]">
-              Signed into the record
+            <p className="mt-1.5 font-display text-[1.125rem] leading-none tabular-nums text-background/85 sm:text-[1.5rem]">
+              {formatCount(data?.lifetimeVisits)}
             </p>
           </div>
         </div>
