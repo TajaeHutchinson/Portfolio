@@ -55,7 +55,7 @@ export async function GET() {
       ORDER BY submitted_at DESC
     `;
 
-    return return NextResponse.json(notes);
+    return NextResponse.json(notes);
   } catch (error) {
     console.error("Approved notes retrieval failed:", error);
 
