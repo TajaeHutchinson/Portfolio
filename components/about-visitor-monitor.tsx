@@ -40,7 +40,7 @@ function formatCount(value: number | undefined) {
 }
 
 export function AboutVisitorMonitor() {
-  const { data, error, mutate } = useSWR<MonitorStats>(
+  const { data, mutate } = useSWR<MonitorStats>(
     "portfolio-monitor",
     fetchMonitorStats,
     {
@@ -115,18 +115,6 @@ export function AboutVisitorMonitor() {
     }
   }
 
-  const statusLabel = error
-    ? "Monitor offline"
-    : data
-      ? "Monitor live"
-      : "Connecting";
-
-  const statusDot = error
-    ? "bg-background/40"
-    : data
-      ? "animate-pulse bg-background motion-reduce:animate-none"
-      : "bg-background/50";
-
   return (
     <div className="mt-3 sm:mt-4">
       <div className="border-2 border-foreground bg-foreground text-background">
@@ -154,17 +142,6 @@ export function AboutVisitorMonitor() {
               Signed into the record
             </p>
           </div>
-        </div>
-
-        <div className="flex items-center justify-between gap-2 border-t border-background/20 px-2.5 py-1.5 text-[7px] font-semibold uppercase leading-none tracking-[0.14em] text-background/60 sm:px-4 sm:py-2 sm:text-[8px] sm:tracking-[0.18em]">
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-            <span
-              aria-hidden="true"
-              className={`size-1.5 shrink-0 ${statusDot}`}
-            />
-            {statusLabel}
-          </span>
-          <span className="whitespace-nowrap">Session log</span>
         </div>
 
         <form
