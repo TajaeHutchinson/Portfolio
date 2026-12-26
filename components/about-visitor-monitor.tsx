@@ -202,7 +202,7 @@ export function AboutVisitorMonitor() {
               disabled={status === "sending"}
               className="inline-flex min-h-10 shrink-0 items-center justify-center bg-background px-2.5 py-2 text-[8px] font-semibold uppercase leading-none tracking-[0.18em] text-foreground transition-colors hover:bg-background/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background disabled:cursor-wait disabled:opacity-60 motion-reduce:transition-none sm:min-h-0 sm:px-3 sm:py-1.5 sm:text-[9px]"
             >
-              {status === "sending" ? "Sending..." : "File note"}
+              {status === "sending" ? "Sending..." : "Submit"}
             </button>
           </div>
 
