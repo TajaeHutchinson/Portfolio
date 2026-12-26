@@ -122,9 +122,18 @@ export function AboutVisitorMonitor() {
       <div className="border-2 border-foreground bg-foreground text-background">
         <div className="flex items-end justify-between gap-4 px-2.5 py-3 sm:px-4 sm:py-4">
           <div className="min-w-0">
-            <p className="text-[7.5px] font-semibold uppercase leading-none tracking-[0.2em] text-background/60 sm:text-[9px]">
-              Monthly visits
-            </p>
+            <div className="flex items-center gap-1.5">
+              <p className="whitespace-nowrap text-[7.5px] font-semibold uppercase leading-none tracking-[0.2em] text-background/60 sm:text-[9px]">
+                Monthly visits
+              </p>
+              <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[6.5px] font-semibold uppercase leading-none tracking-[0.16em] text-background/50 sm:text-[7.5px]">
+                <span
+                  aria-hidden="true"
+                  className="size-1 shrink-0 rounded-full bg-[#5fd38d]"
+                />
+                Live
+              </span>
+            </div>
             <p className="mt-2 font-display text-[2.5rem] leading-[0.82] tabular-nums sm:text-[3.75rem]">
               {formatCount(data?.monthlyVisits)}
             </p>
