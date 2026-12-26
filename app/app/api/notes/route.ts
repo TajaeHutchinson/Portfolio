@@ -27,11 +27,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    await sql`
-      INSERT INTO portfolio_notes (display_name, message)
-      VALUES (${displayName || null}, ${message})
-    `;
-
+   await sql`
+  INSERT INTO portfolio_notes (display_name, message)
+  VALUES (${displayName || null}, ${message})
+`;
     return NextResponse.json(
       { success: true, message: "Note submitted for review" },
       { status: 201 }
@@ -49,11 +48,10 @@ export async function POST(request: NextRequest) {
 export async function GET() {
   try {
     const notes = await sql`
-      SELECT id, display_name, message, submitted_at
-      FROM portfolio_notes
-      WHERE is_approved = TRUE
-      ORDER BY submitted_at DESC
-    `;
+  SELECT id, display_name, message, submitted_at
+  FROM portfolio_notes
+  ORDER BY submitted_at DESC
+`;
 
     return NextResponse.json(notes);
   } catch (error) {
