@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { TextEffect } from '@/components/core/text-effect';
+import { TextEffect } from '@/components/motion-primitives/text-effect';
 
 export function TextEffectWithExit() {
   const [trigger, setTrigger] = useState(true);
