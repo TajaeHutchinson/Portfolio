@@ -7,7 +7,7 @@ import { AboutVisitorMonitor } from "@/components/about-visitor-monitor";
 import { DieCutFrame } from "@/components/die-cut-frame";
 import { ScrollProgress } from "@/components/motion-primitives/scroll-progress";
 import type { ReactNode } from "react";
-import { TextEffectWithExit } from "@/components/motion-primitives/text-effect";
+import { TextEffectWithExit } from "@/components/motion-primitives/text-effect-with-exit";
 
 const SECTIONS = [
   { id: "about-profile", index: "01", nav: "Profile" },
