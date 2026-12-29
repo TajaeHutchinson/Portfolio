@@ -84,7 +84,7 @@ const AREAS: ExperienceArea[] = [
     },
     expandedHeading: "People & Business Operations",
     tagline:
-      "People Ops, lifecycle processes, recruitment operations, and ATS configuration.",
+      "People Operations, Employee Lifecycle Processes, Recruitment Operations, and ATS Configuration.",
     projects: [
       ATS_PROJECT,
       {
@@ -115,7 +115,7 @@ const AREAS: ExperienceArea[] = [
     },
     expandedHeading: "Systems & Process Improvement",
     tagline:
-      "Workflow design, process documentation, standardization, user experience, and systems implementation.",
+      "Workflow Design, Process Documentation, User Experience, Systems Implementation.",
     projects: [
       AI_DEV_OPS_TRACKER_PROJECT,
       {
@@ -137,7 +137,7 @@ const AREAS: ExperienceArea[] = [
       "Troubleshooting",
     ],
     systemsHeading: "Systems",
-    systems: ["Notion", "GitLab", "Miro", "Lovable", "ChatGPT", "Claude"],
+    systems: ["Notion", "GitLab", "Miro", "Canva"],
   },
   {
     id: "technical-development",
@@ -149,7 +149,7 @@ const AREAS: ExperienceArea[] = [
     },
     expandedHeading: "Technical Projects & Development",
     tagline:
-      "API integrations, database modeling, application development, and application architecture.",
+      "API Integrations, Relational Database Modeling/Mapping, Application Development, and Applied Experiementation.",
     projects: [
       {
         name: "Cadence Metadata Hub",
@@ -181,23 +181,23 @@ const AREAS: ExperienceArea[] = [
       },
     ],
     skills: [
-      "REST API Integration",
-      "SQL",
+      "REST API",
+      "PostgresSQL",
       "Relational Database Modeling",
-      "Data Transformation",
       "Application Development",
-      "Component-Based Development",
-      "Systems Integration",
-      "Serverless Functions",
+      "React Component Integrations",
+      "Serverless Function Integrations"
+      "Observability",
     ],
     systemsHeading: "Systems & Technologies",
     systems: [
       "Supabase",
-      "PostgreSQL",
       "React",
       "TypeScript",
-      "Linux",
-      "Ollama",
+      "Linux CLI",
+      "v0",
+      "Neon",
+      "Lovable",
     ],
   },
 ];
