@@ -186,7 +186,7 @@ const AREAS: ExperienceArea[] = [
       "Relational Database Modeling",
       "Application Development",
       "React Component Integrations",
-      "Serverless Function Integrations"
+      "Serverless Function Integrations",
       "Observability",
     ],
     systemsHeading: "Systems & Technologies",
