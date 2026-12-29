@@ -6,6 +6,7 @@ import { AboutExperience } from "@/components/about-experience";
 import { AboutVisitorMonitor } from "@/components/about-visitor-monitor";
 import { DieCutFrame } from "@/components/die-cut-frame";
 import { ScrollProgress } from "@/components/motion-primitives/scroll-progress";
+import { TextEffectWithExit } from "@/components/motion-primitives/text-effect";
 
 const SECTIONS = [
   { id: "about-profile", index: "01", nav: "Profile" },
@@ -214,8 +215,8 @@ export function AboutProfile() {
                 <SectionHeading
                   id="about-profile-heading"
                   index="01"
-                  title="Profile"
-                />
+                  title={<TextEffectWithExit />}
+              />
 
                 <div className="mt-3 flex flex-col gap-3 sm:mt-4 sm:grid sm:grid-cols-[minmax(0,1fr)_128px] sm:items-center sm:gap-5 lg:grid-cols-[minmax(0,1fr)_176px]">
                   <p className="text-[13px] leading-relaxed text-charcoal text-pretty sm:text-sm lg:text-[15px]">
