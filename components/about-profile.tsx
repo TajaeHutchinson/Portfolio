@@ -135,13 +135,17 @@ export function AboutProfile() {
       >
         <header className="relative z-20 shrink-0 border-b-2 border-foreground bg-background">
           <div className="flex items-center justify-between gap-2 px-3 pb-2.5 pt-3 sm:gap-4 sm:px-5 sm:pb-3 sm:pt-4">
+            {/* Min sizes reserve room for the longest rotating title so the badge stays steady through its exit gap. */}
             <h2
               id="about-heading"
-              className="shrink-0 bg-foreground px-2 py-1 font-display text-base uppercase leading-none tracking-[0.04em] text-background sm:px-3 sm:py-1.5 sm:text-2xl"
+              className="min-h-[17px] min-w-[124px] shrink-0 bg-foreground px-1.5 py-1 font-display text-[9px] uppercase leading-none tracking-[0.02em] text-background sm:min-h-[25px] sm:min-w-[192px] sm:px-3 sm:py-1.5 sm:text-[13px] sm:tracking-[0.04em] md:min-h-[32px] md:min-w-[283px] md:text-xl lg:min-h-[36px] lg:min-w-[334px] lg:text-2xl"
             >
-              ABOUT.ME
+              <span className="sr-only">About Me</span>
+              <span aria-hidden="true" className="flex">
+                <TextEffectWithExit />
+              </span>
             </h2>
-            <div className="min-w-0 text-right font-sans text-[6.5px] font-semibold uppercase leading-[1.55] tracking-[0.08em] sm:text-[9px] sm:tracking-[0.2em]">
+            <div className="hidden min-w-0 text-right font-sans text-[6.5px] font-semibold uppercase leading-[1.55] tracking-[0.08em] min-[390px]:block sm:text-[9px] sm:tracking-[0.2em]">
               <p className="truncate text-foreground">Tajae Hutchinson</p>
               <p className="truncate text-foreground/55">File No. TH—001</p>
             </div>
@@ -216,8 +220,8 @@ export function AboutProfile() {
                 <SectionHeading
                   id="about-profile-heading"
                   index="01"
-                  title={<TextEffectWithExit />}
-              />
+                  title="About Me"
+                />
 
                 <div className="mt-3 flex flex-col gap-3 sm:mt-4 sm:grid sm:grid-cols-[minmax(0,1fr)_128px] sm:items-center sm:gap-5 lg:grid-cols-[minmax(0,1fr)_176px]">
                   <p className="text-[13px] leading-relaxed text-charcoal text-pretty sm:text-sm lg:text-[15px]">

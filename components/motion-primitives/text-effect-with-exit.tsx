@@ -62,6 +62,7 @@ export function TextEffectWithExit() {
 
   return (
     <TextEffect
+      as="span"
       className="inline-flex"
       per="char"
       variants={blurSlideVariants}
