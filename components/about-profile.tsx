@@ -6,6 +6,7 @@ import { AboutExperience } from "@/components/about-experience";
 import { AboutVisitorMonitor } from "@/components/about-visitor-monitor";
 import { DieCutFrame } from "@/components/die-cut-frame";
 import { ScrollProgress } from "@/components/motion-primitives/scroll-progress";
+import type { ReactNode } from "react";
 import { TextEffectWithExit } from "@/components/motion-primitives/text-effect";
 
 const SECTIONS = [
@@ -28,7 +29,7 @@ function SectionHeading({
 }: {
   id: string;
   index: string;
-  title: string;
+  title: ReactNode;
   meta?: string;
 }) {
   return (
