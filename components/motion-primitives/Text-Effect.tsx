@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { TextEffect } from "@/components/core/text-effect";
+import { TextEffect } from "@/components/motion-primitves/text-effect";
 
 const titles = [
   "People Technology & Systems",
